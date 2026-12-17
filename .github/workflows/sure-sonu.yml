@@ -1,0 +1,25 @@
+name: sure-sonu-gorevi
+
+# Süresi dolan ilanları kapatır (Render ücretsiz planında zamanlanmış görev yok).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    if: ${{ vars.SURE_SONU_AKTIF == '1' }}   # Repo Variables'a SURE_SONU_AKTIF=1 ekleyince çalışır
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: flask expire-calls
+        env:
+          APP_ENV: development            # bu görev yalnızca veritabanına bağlanır
+          FLASK_APP: wsgi.py
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: flask expire-calls

@@ -1,0 +1,21 @@
+# Render "Blueprint": depoyu Render'a bağlayınca web servisini bu dosyadan kurar.
+# Veritabanı Render'da DEĞİL, Neon'da (Render'ın ücretsiz Postgres'i 30 günde sona erer).
+services:
+  - type: web
+    name: kandostum
+    runtime: docker
+    plan: free
+    healthCheckPath: /saglik
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true        # Render rastgele üretir; kimseyle paylaşma
+      - key: DATABASE_URL
+        sync: false                # Neon bağlantı adresini panelde SEN yapıştırırsın
+      - key: GUVENILIR_PROXY_SAYISI
+        value: "1"                 # Render ters vekil arkasında: gerçek istemci IP'si için
+      - key: WEB_CONCURRENCY
+        value: "2"                 # ücretsiz 512 MB için
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
