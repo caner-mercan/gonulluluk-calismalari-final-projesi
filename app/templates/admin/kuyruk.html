@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_rozet.html" import durum_rozet %}
+{% block title %}Yönetici · İlanlar{% endblock %}
+{% block content %}
+<h1 class="h3 kd-baslik mb-3">İlan moderasyonu</h1>
+<ul class="nav nav-pills mb-3" aria-label="Durum">
+  {% for d in durumlar %}
+  <li class="nav-item"><a class="nav-link {{ 'active' if d == durum }}" href="{{ url_for('admin.ilanlar', durum=d) }}">{{ durum_etiketleri[d][0] }}</a></li>
+  {% endfor %}
+</ul>
+
+{% if durum == 'incelemede' %}
+<details class="kd-not mb-3">
+  <summary class="fw-bold">Moderasyon kontrol listesi (K1–K5)</summary>
+  <ul class="mb-0 mt-2">
+    <li><strong>K1</strong> Kurum adı gerçek bir hastane / kan merkezi gibi görünüyor ve şehirle uyumlu.</li>
+    <li><strong>K2</strong> İletişim bilgisi biçimce geçerli ve kurumla tutarlı.</li>
+    <li><strong>K3</strong> Açıklamada hasta adı, tanı, T.C. kimlik no gibi kişisel / sağlık verisi yok.</li>
+    <li><strong>K4</strong> Kan grubu geçerli; talep makul.</li>
+    <li><strong>K5</strong> Süre makul (en çok 72 saat) ve mükerrer ilan yok.</li>
+  </ul>
+</details>
+{% endif %}
+
+{% for c in ilanlar %}
+<section class="kd-kart mb-3" aria-label="İlan {{ c.cagri_id }}">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <div>
+      <div class="fs-5"><span class="kan-rozet">{{ c.kan_grubu }}</span> · <span class="fw-bold">{{ c.kurum_adi }}</span></div>
+      <div class="small text-secondary">{{ c.sehir }} · Açılış {{ c.olusturma_tarihi|yerel }} · Son geçerlilik {{ c.son_gecerlilik|yerel }}</div>
+    </div>
+    {{ durum_rozet(c.durum) }}
+  </div>
+  <dl class="row small mt-2 mb-2">
+    <dt class="col-sm-3">İlan sahibi</dt><dd class="col-sm-9">{% if c.olusturan %}{{ c.olusturan.ad_soyad }} ({{ c.olusturan.eposta }}){% else %}—{% endif %}</dd>
+    <dt class="col-sm-3">İletişim</dt><dd class="col-sm-9">{{ c.iletisim }}</dd>
+    <dt class="col-sm-3">Açıklama</dt><dd class="col-sm-9">{{ c.aciklama or '—' }}</dd>
+    {% if c.ret_gerekcesi %}<dt class="col-sm-3">Red gerekçesi</dt><dd class="col-sm-9">{{ c.ret_gerekcesi }}</dd>{% endif %}
+  </dl>
+  {% if c.durum == 'incelemede' %}
+  <div class="row g-2">
+    <div class="col-12 col-md-4">
+      <form method="post" action="{{ url_for('admin.onayla', cagri_id=c.cagri_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-success w-100" type="submit">Onayla ve eşleştir</button>
+      </form>
+    </div>
+    <div class="col-12 col-md-8">
+      <form method="post" action="{{ url_for('admin.reddet', cagri_id=c.cagri_id) }}" class="d-flex flex-column flex-sm-row gap-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="visually-hidden" for="gerekce-{{ c.cagri_id }}">Red gerekçesi</label>
+        <textarea class="form-control" id="gerekce-{{ c.cagri_id }}" name="gerekce" rows="1" minlength="5" maxlength="500" placeholder="Red gerekçesi (zorunlu)" required></textarea>
+        <button class="btn btn-outline-danger text-nowrap" type="submit">Reddet</button>
+      </form>
+    </div>
+  </div>
+  {% elif c.durum == 'aktif' %}
+  <form method="post" action="{{ url_for('ilan.kapat', cagri_id=c.cagri_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-danger btn-sm" name="islem" value="iptal" type="submit">Yönetici olarak iptal et</button>
+  </form>
+  {% endif %}
+</section>
+{% else %}
+<div class="kd-bos">Bu durumda ilan yok.</div>
+{% endfor %}
+{% endblock %}

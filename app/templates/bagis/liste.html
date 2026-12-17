@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_form.html" import alan %}
+{% block title %}Bağışlarım{% endblock %}
+{% block content %}
+<h1 class="h3 kd-baslik mb-3">Bağış geçmişim</h1>
+<div class="row g-4">
+  <div class="col-12 col-lg-5">
+    <div class="kd-kart text-center mb-3">
+      <h2 class="h6 text-secondary text-uppercase">Son bağıştan geçen süre</h2>
+      {% if gecen_gun is not none %}
+        <div class="kd-halka my-3" role="img" aria-label="Son bağıştan bu yana {{ gecen_gun }} gün geçti"><span class="sayi">{{ gecen_gun }}</span><span class="birim">gün</span></div>
+        <div class="small text-secondary">Son bağış: {{ kayitlar[0].bagis_tarihi|tarih }}</div>
+      {% else %}
+        <div class="kd-bos my-2">Henüz bağış kaydın yok.</div>
+      {% endif %}
+      <div class="kd-not text-start mt-3">Bu sayaç yalnızca geçen süreyi gösterir. Bağışa uygun olup olmadığını <strong>kan merkezi</strong> belirler; KanDostum tıbbi uygunluk bildirmez.</div>
+    </div>
+
+    <div class="kd-kart">
+      <h2 class="h5 kd-baslik">Yeni bağış kaydı</h2>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ alan(form.bagis_tarihi, type='date', max=bugun, min='1950-01-01') }}
+        {{ alan(form.bagis_noktasi, placeholder='Örn. Kızılay Kan Merkezi') }}
+        {{ alan(form.aciklama_notu, yardim='Sağlık bilgisi yazma; yalnızca kendin için kısa not.') }}
+        <button class="btn btn-kd w-100" type="submit">Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-7">
+    <h2 class="h5 kd-baslik">Kayıtlar ({{ kayitlar|length }})</h2>
+    {% if kayitlar %}
+    <ul class="list-group">
+      {% for b in kayitlar %}
+      <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>
+          <span class="fw-bold">{{ b.bagis_tarihi|tarih }}</span>
+          {% if b.bagis_noktasi %}<span class="text-secondary"> · {{ b.bagis_noktasi }}</span>{% endif %}
+          {% if b.aciklama_notu %}<div class="small text-secondary">{{ b.aciklama_notu }}</div>{% endif %}
+        </span>
+        <form method="post" action="{{ url_for('bagis.sil', bagis_id=b.bagis_id) }}" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-outline-danger btn-sm" type="submit" aria-label="{{ b.bagis_tarihi|tarih }} tarihli kaydı sil">Sil</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="kd-bos">Bağış yaptıysan tarihini ekleyerek geçen günü takip edebilirsin.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

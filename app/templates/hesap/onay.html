@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_form.html" import alan %}
+{% block title %}Son Onay{% endblock %}
+{% block content %}
+<div class="kd-form mx-auto">
+  <h1 class="h3 kd-baslik mb-3">Son onay</h1>
+  <div class="kd-tehlike mb-3">Hesabın ve kişisel verilerin <strong>kalıcı olarak</strong> silinecek. Onaylamak için kutuya <strong>SIL</strong> yaz.</div>
+  <form method="post" action="{{ url_for('hesap.sil_onay') }}" novalidate>
+    {{ form.hidden_tag() }}
+    {{ alan(form.onay_metni, autocomplete='off', yardim='2. adım: 5 dakika içinde onaylamazsan baştan başlaman gerekir.') }}
+    <button class="btn btn-danger w-100" type="submit">Hesabımı kalıcı olarak sil</button>
+  </form>
+  <p class="mt-3"><a href="{{ url_for('profil.profil') }}">Vazgeç</a></p>
+</div>
+{% endblock %}

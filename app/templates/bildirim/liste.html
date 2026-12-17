@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_rozet.html" import durum_rozet %}
+{% block title %}Bildirimler{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 kd-baslik mb-0">Bildirimlerim</h1>
+  {% if okunmamis_sayisi %}
+  <form method="post" action="{{ url_for('bildirim.tumunu_oku') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-kd-lacivert btn-sm" type="submit">Tümünü okundu yap</button>
+  </form>
+  {% endif %}
+</div>
+{% if satirlar %}
+<div class="list-group">
+  {% for b, c in satirlar %}
+  <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between align-items-center gap-2" href="{{ url_for('ilan.detay', cagri_id=c.cagri_id) }}">
+    <span>
+      {% if not b.okundu %}<span class="badge text-bg-danger me-1">Yeni</span>{% endif %}
+      <span class="kan-rozet">{{ c.kan_grubu }}</span> · <span class="fw-bold">{{ c.kurum_adi }}</span>
+      <span class="text-secondary">· {{ c.sehir }}</span>
+    </span>
+    <span class="small text-secondary">{{ b.gonderim_tarihi|yerel }} {{ durum_rozet(c.durum) }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="kd-bos">Henüz bildirimin yok. Şehrinde ve kan grubunda onaylı bir çağrı olduğunda burada görünür.</div>
+{% endif %}
+{% endblock %}

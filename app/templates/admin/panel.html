@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Yönetici{% endblock %}
+{% block content %}
+<h1 class="h3 kd-baslik mb-3">Yönetici paneli</h1>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="kd-kpi kirmizi"><div class="baslik">Onay bekleyen</div><div class="deger">{{ sayilar.get('incelemede', 0) }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="kd-kpi mavi"><div class="baslik">Aktif ilan</div><div class="deger">{{ sayilar.get('aktif', 0) }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="kd-kpi yesil"><div class="baslik">Karşılanan</div><div class="deger">{{ sayilar.get('karsilandi', 0) }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="kd-kpi mavi"><div class="baslik">Toplam kullanıcı</div><div class="deger">{{ uye }}</div></div></div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+  <a class="btn btn-kd" href="{{ url_for('admin.ilanlar') }}">Onay kuyruğu ({{ sayilar.get('incelemede', 0) }})</a>
+  <a class="btn btn-kd-lacivert" href="{{ url_for('admin.gunluk') }}">Denetim günlüğü</a>
+</div>
+{% endblock %}

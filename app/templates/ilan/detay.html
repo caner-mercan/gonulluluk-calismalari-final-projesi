@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_rozet.html" import durum_rozet %}
+{% block title %}{{ cagri.kan_grubu }} · {{ cagri.kurum_adi }}{% endblock %}
+{% block content %}
+<article class="kd-form mx-auto">
+  <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+    <h1 class="h3 kd-baslik mb-0"><span class="kan-rozet">{{ cagri.kan_grubu }}</span> kan grubu aranıyor</h1>
+    {{ durum_rozet(cagri.durum) }}
+  </div>
+  <dl class="row">
+    <dt class="col-4">Kurum</dt><dd class="col-8">{{ cagri.kurum_adi }}</dd>
+    <dt class="col-4">Şehir</dt><dd class="col-8">{{ cagri.sehir }}</dd>
+    <dt class="col-4">Yayın</dt><dd class="col-8">{{ cagri.olusturma_tarihi|yerel }}</dd>
+    <dt class="col-4">Süre</dt><dd class="col-8">{{ cagri.son_gecerlilik|yerel }} ({{ cagri.son_gecerlilik|kalan }})</dd>
+    {% if cagri.aciklama %}<dt class="col-4">Açıklama</dt><dd class="col-8">{{ cagri.aciklama }}</dd>{% endif %}
+    <dt class="col-4">İletişim</dt>
+    <dd class="col-8">
+      {% if iletisim_goster %}<strong>{{ cagri.iletisim }}</strong>
+      {% else %}<span class="text-secondary">Yalnızca ilan yayındayken eşleşen gönüllülere gösterilir.</span>{% endif %}
+    </dd>
+  </dl>
+  {% if cagri.durum == 'reddedildi' and cagri.ret_gerekcesi and (sahibi or current_user.rol == 'yonetici') %}
+  <div class="kd-not mb-3"><strong>Red gerekçesi:</strong> {{ cagri.ret_gerekcesi }}</div>
+  {% endif %}
+  {% if eslesti and herkese_acik %}<div class="alert alert-success" role="status">Bu ilan şehrin ve kan grubunla eşleşti.</div>{% endif %}
+  {% if sahibi and cagri.durum in ('incelemede', 'aktif') %}
+  <form method="post" action="{{ url_for('ilan.kapat', cagri_id=cagri.cagri_id) }}" class="d-flex flex-wrap gap-2 mb-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if cagri.durum == 'aktif' %}<button class="btn btn-success btn-sm" name="islem" value="karsilandi" type="submit">İhtiyaç karşılandı</button>{% endif %}
+    <button class="btn btn-outline-secondary btn-sm" name="islem" value="iptal" type="submit">İlanı iptal et</button>
+  </form>
+  {% elif current_user.rol == 'yonetici' and cagri.durum in ('incelemede', 'aktif') %}
+  <form method="post" action="{{ url_for('ilan.kapat', cagri_id=cagri.cagri_id) }}" class="mb-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-danger btn-sm" name="islem" value="iptal" type="submit">Yönetici olarak iptal et</button>
+  </form>
+  {% endif %}
+  <div class="kd-not">KanDostum tıbbi karar vermez. Bağışa uygunluğunu yalnızca yetkili sağlık kuruluşu belirler. Acil durumda 112'yi ara.</div>
+  <p class="mt-3"><a href="{{ url_for('ilan.liste') }}">← Aktif çağrılara dön</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_form.html" import alan %}
+{% block title %}İlan Ver{% endblock %}
+{% block content %}
+<div class="kd-form mx-auto">
+  <h1 class="h3 kd-baslik mb-2">Acil kan ilanı ver</h1>
+  <div class="kd-not mb-3">
+    İlanın yayınlanmadan önce yönetici tarafından incelenir. <strong>Hasta adı, tanı veya T.C. kimlik numarası yazma.</strong>
+    KanDostum tıbbi karar vermez; bağışa uygunluğu kan merkezi belirler.
+  </div>
+  {% for h in form.form_errors %}<div class="alert alert-danger" role="alert">{{ h }}</div>{% endfor %}
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ alan(form.kurum_adi, yardim='Örn. Bartın Devlet Hastanesi veya Kızılay Kan Merkezi') }}
+    {{ alan(form.sehir) }}
+    {{ alan(form.kan_grubu) }}
+    {{ alan(form.iletisim, type='tel', autocomplete='tel', yardim='Yalnızca eşleşen gönüllülere gösterilir.') }}
+    {{ alan(form.aciklama, rows=3, yardim='Örn. ihtiyaç duyulan ünite sayısı, hangi servise başvurulacağı. En fazla 500 karakter.') }}
+    {{ alan(form.gecerlilik_saat, yardim='Süre dolunca ilan otomatik kapanır.') }}
+    {{ alan(form.onay) }}
+    <button class="btn btn-kd w-100" type="submit">İlanı Gönder</button>
+  </form>
+</div>
+{% endblock %}

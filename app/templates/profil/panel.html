@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Panelim{% endblock %}
+{% block content %}
+<section class="kd-karsilama mb-4">
+  <h1 class="h4 mb-1">Hoş geldin, {{ current_user.ad_soyad }}</h1>
+  <div>Şehir: {{ current_user.sehir }} · Kan grubu: {{ current_user.kan_grubu }} · Bildirimler: {{ 'Açık' if current_user.bildirim_izni else 'Kapalı' }}</div>
+</section>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <h2 class="h5 kd-baslik">Sana uygun aktif çağrılar</h2>
+    {% if current_user.rol == 'talep_sahibi' %}<p><a class="btn btn-kd btn-sm" href="{{ url_for('ilan.yeni') }}">Acil kan ilanı ver</a> <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('ilan.ilanlarim') }}">İlanlarım</a></p>{% endif %}
+    {% if cagrilar %}
+      {% for cagri, bildirim in cagrilar %}
+      <a class="kd-kart mb-2 d-flex justify-content-between align-items-center gap-2 text-decoration-none text-reset" href="{{ url_for('ilan.detay', cagri_id=cagri.cagri_id) }}">
+        <div>
+          <div class="fw-bold">{{ cagri.kurum_adi }}</div>
+          <div class="small"><span class="kan-rozet">{{ cagri.kan_grubu }}</span> · {{ cagri.sehir }} · {{ cagri.olusturma_tarihi|yerel }}</div>
+        </div>
+        <span class="badge text-bg-success">Aktif</span>
+      </a>
+      {% endfor %}
+    {% elif not current_user.bildirim_izni %}
+      <div class="kd-bos">Bildirimler kapalı. Çağrıları görmek için <a href="{{ url_for('profil.profil') }}">profilinden</a> bildirim iznini aç.</div>
+    {% else %}
+      <div class="kd-bos">Şu an şehrinde ve kan grubunda aktif çağrı yok. Yeni bir çağrı eşleşirse burada görünecek.</div>
+    {% endif %}
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="kd-kart text-center">
+      <h2 class="h5 kd-baslik">Bağış takibi</h2>
+      {% if gecen_gun is not none %}
+        <div class="text-secondary small">Son bağıştan geçen süre</div>
+        <div class="kd-sayac">{{ gecen_gun }} Gün</div>
+        <div class="text-secondary small mb-3">Son bağış: {{ son_bagis|tarih }}</div>
+      {% else %}
+        <div class="kd-bos mb-3">Henüz bağış kaydın yok.</div>
+      {% endif %}
+      <div class="kd-not text-start">Yalnızca geçen süreyi gösterir; bağışa uygunluğu kan merkezi belirler.</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-2 mt-3">
+  {% if current_user.rol != 'yonetici' %}
+  <div class="col-12 col-md-6"><a class="btn btn-success w-100" href="{{ url_for('bagis.liste') }}">+ Yeni bağış tarihi kaydet</a></div>
+  <div class="col-12 col-md-6"><a class="btn btn-kd-lacivert w-100" href="{{ url_for('bagis.liste') }}">Bağış geçmişi ({{ bagis_sayisi }} kayıt)</a></div>
+  {% endif %}
+</div>
+{% endblock %}

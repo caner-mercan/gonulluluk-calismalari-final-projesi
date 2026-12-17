@@ -1,0 +1,17 @@
+{% macro alan(f, yardim=None) %}
+<div class="mb-3">
+  {% if f.type == 'BooleanField' %}
+  <div class="form-check">
+    {{ f(class_='form-check-input' + (' is-invalid' if f.errors else ''), **kwargs) }}
+    <label class="form-check-label" for="{{ f.id }}">{{ f.label.text }}</label>
+    {% for h in f.errors %}<div class="invalid-feedback d-block">{{ h }}</div>{% endfor %}
+  </div>
+  {% else %}
+  <label class="form-label" for="{{ f.id }}">{{ f.label.text }}</label>
+  {% set sinif = ('form-select' if f.type == 'SelectField' else 'form-control') + (' is-invalid' if f.errors else '') %}
+  {{ f(class_=sinif, **kwargs) }}
+  {% for h in f.errors %}<div class="invalid-feedback">{{ h }}</div>{% endfor %}
+  {% endif %}
+  {% if yardim %}<div class="form-text">{{ yardim }}</div>{% endif %}
+</div>
+{% endmacro %}

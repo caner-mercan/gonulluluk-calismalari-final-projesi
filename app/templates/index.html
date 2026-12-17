@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa{% endblock %}
+{% block content %}
+<section class="kd-hero mb-4" aria-labelledby="ana-baslik">
+  <div class="etiket">Yerel acil kan bağışı ağı</div>
+  <h1 id="ana-baslik" class="my-2">Bir Bağış, Bir Umut: Şehrindeki Çağrılara Hızla Ulaş</h1>
+  <p class="mb-3">Doğrulanmış acil kan ihtiyaçları kendi şehrin ve kan grubunla eşleşirse sana uygulama içinde iletilir.</p>
+  {% if not current_user %}
+  <a class="btn btn-kd" href="{{ url_for('auth.kayit') }}">Gönüllü Ol</a>
+  <a class="btn btn-kd-acik ms-1" href="{{ url_for('auth.giris') }}">Giriş Yap</a>
+  {% else %}
+  <a class="btn btn-kd-acik" href="{{ url_for('profil.panel') }}">Panelime git</a>
+  {% endif %}
+</section>
+
+<section class="row g-3 mb-4" aria-label="Genel durum">
+  <div class="col-12 col-md-4"><div class="kd-kpi kirmizi">
+    <div class="baslik">Aktif çağrı</div>
+    <div class="deger">{{ aktif_ilan }} <span class="fs-5">ilan</span></div>
+    <div class="text-secondary small">{{ 'Şu an yayında olan, onaylanmış ilanlar' if aktif_ilan else 'Şu an aktif ilan yok' }}</div>
+  </div></div>
+  <div class="col-12 col-md-4"><div class="kd-kpi mavi">
+    <div class="baslik">Kayıtlı üye</div>
+    <div class="deger">{{ uye_sayisi }} <span class="fs-5">üye</span></div>
+    <div class="text-secondary small">{% if izin_orani is not none %}Bildirim izni açık: %{{ izin_orani }}{% else %}İlk kayıtlar bekleniyor{% endif %}</div>
+  </div></div>
+  <div class="col-12 col-md-4"><div class="kd-kpi yesil">
+    <div class="baslik">Karşılanan çağrı</div>
+    <div class="deger">{{ karsilanan }} <span class="fs-5">ilan</span></div>
+    <div class="text-secondary small">Bağış ihtiyacı karşılandı olarak kapatılan ilanlar</div>
+  </div></div>
+</section>
+
+<section aria-labelledby="nasil">
+  <h2 id="nasil" class="h4 kd-baslik mb-3">Nasıl çalışır?</h2>
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-3"><div class="kd-kart kd-adim h-100"><h3>1 · Talep</h3><p class="mb-0 text-secondary">Hasta yakını ilan formunu doldurur.</p></div></div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="kd-kart kd-adim h-100"><h3>2 · Denetim</h3><p class="mb-0 text-secondary">Yönetici ilanı inceler ve onaylar.</p></div></div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="kd-kart kd-adim h-100"><h3>3 · Eşleşme</h3><p class="mb-0 text-secondary">Şehir + kan grubu filtresi çalışır.</p></div></div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="kd-kart kd-adim h-100"><h3>4 · Bildirim</h3><p class="mb-0 text-secondary">Eşleşen gönüllülere uygulama içi uyarı gider.</p></div></div>
+  </div>
+</section>
+{% endblock %}

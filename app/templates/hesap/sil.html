@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_form.html" import alan %}
+{% block title %}Hesabı Sil{% endblock %}
+{% block content %}
+<div class="kd-form mx-auto">
+  <h1 class="h3 kd-baslik mb-3">Hesabı ve verilerimi sil</h1>
+  <div class="kd-tehlike mb-3">
+    <strong>Bu işlem geri alınamaz.</strong>
+    <ul class="mb-0 mt-2">
+      <li>Profilin, bağış kayıtların ve bildirimlerin silinir.</li>
+      <li>Açtığın ilanlar anonim kalır: iletişim ve açıklama temizlenir, yayındaki ilanlar iptal edilir.</li>
+      <li>Aynı e-postayla yeniden kayıt olabilirsin, eski veriler geri gelmez.</li>
+    </ul>
+  </div>
+  <p class="text-secondary">Silmeden önce verilerini <a href="{{ url_for('hesap.veri_indir') }}">JSON olarak indirebilirsin</a>.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ alan(form.sifre, autocomplete='current-password', yardim='1. adım: kimliğini parolanla doğrula.') }}
+    <button class="btn btn-outline-danger w-100" type="submit">Devam et</button>
+  </form>
+  <p class="mt-3"><a href="{{ url_for('profil.profil') }}">Vazgeç</a></p>
+</div>
+{% endblock %}

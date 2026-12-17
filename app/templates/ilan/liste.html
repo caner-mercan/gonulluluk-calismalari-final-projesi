@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_rozet.html" import sayfalama %}
+{% block title %}Aktif Çağrılar{% endblock %}
+{% block content %}
+<h1 class="h3 kd-baslik mb-3">Aktif acil kan çağrıları</h1>
+<form method="get" class="row g-2 align-items-end mb-3" aria-label="Çağrıları filtrele">
+  <div class="col-12 col-sm-5 col-md-4">
+    <label class="form-label" for="f-sehir">Şehir</label>
+    <select class="form-select" id="f-sehir" name="sehir">
+      <option value="">Tüm şehirler</option>
+      {% for il in iller %}<option value="{{ il }}" {{ 'selected' if il == sehir }}>{{ il }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-sm-4 col-md-3">
+    <label class="form-label" for="f-kan">Kan grubu</label>
+    <select class="form-select" id="f-kan" name="kan_grubu">
+      <option value="">Tümü</option>
+      {% for k in kan_gruplari %}<option value="{{ k }}" {{ 'selected' if k == kan }}>{{ k }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-sm-3"><button class="btn btn-kd-lacivert w-100" type="submit">Filtrele</button></div>
+</form>
+
+{% if ilanlar %}
+<div class="list-group mb-2">
+  {% for c in ilanlar %}
+  <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between align-items-center gap-2" href="{{ url_for('ilan.detay', cagri_id=c.cagri_id) }}">
+    <span>
+      <span class="kan-rozet fs-5">{{ c.kan_grubu }}</span>
+      <span class="fw-bold ms-2">{{ c.kurum_adi }}</span>
+      <span class="text-secondary"> · {{ c.sehir }}</span>
+      {% if c.cagri_id in eslesenler %}<span class="badge text-bg-success ms-2">Sana eşleşti</span>{% endif %}
+    </span>
+    <span class="text-secondary small">{{ c.son_gecerlilik|kalan }}</span>
+  </a>
+  {% endfor %}
+</div>
+<div class="text-secondary small">{{ toplam }} aktif çağrı</div>
+{{ sayfalama(sayfa, sayfa_sayisi) }}
+{% else %}
+<div class="kd-bos">Bu filtreyle aktif çağrı bulunamadı.</div>
+{% endif %}
+<div class="kd-not mt-4">İletişim bilgisi yalnızca ilanla eşleşen gönüllülere, ilan yayındayken gösterilir. Bağışa uygunluğu sağlık kuruluşu belirler.</div>
+{% endblock %}

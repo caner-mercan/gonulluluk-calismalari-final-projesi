@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ baslik }}{% endblock %}
+{% block content %}
+<div class="kd-hata-sayfasi text-center py-5">
+  <div class="kod">{{ kod }}</div>
+  <h1 class="h3 kd-baslik mt-2">{{ baslik }}</h1>
+  <p class="text-secondary">{{ mesaj }}</p>
+  <a class="btn btn-kd" href="{{ url_for('main.index') }}">Ana sayfaya dön</a>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_form.html" import alan %}
+{% block title %}Profilim{% endblock %}
+{% block content %}
+<div class="kd-form mx-auto">
+  <h1 class="h3 kd-baslik mb-3">Profilim</h1>
+  <dl class="row small text-secondary">
+    <dt class="col-5">E-posta</dt><dd class="col-7">{{ current_user.eposta }}</dd>
+    <dt class="col-5">Hesap türü</dt><dd class="col-7">{{ {'gonullu': 'Gönüllü', 'talep_sahibi': 'Hasta yakını', 'yonetici': 'Yönetici'}[current_user.rol] }}</dd>
+    <dt class="col-5">KVKK onayı</dt><dd class="col-7">{{ current_user.kvkk_onay_tarihi|yerel }}</dd>
+    <dt class="col-5">Kayıt tarihi</dt><dd class="col-7">{{ current_user.kayit_tarihi|yerel }}</dd>
+  </dl>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ alan(form.ad_soyad, autocomplete='name') }}
+    {{ alan(form.telefon, type='tel', autocomplete='tel') }}
+    {{ alan(form.sehir) }}
+    {{ alan(form.kan_grubu, yardim='Kan grubu kendi beyanındır; sistem doğrulamaz. Bağışa uygunluğu sağlık kuruluşu belirler.') }}
+    {{ alan(form.bildirim_izni) }}
+    <button class="btn btn-kd w-100" type="submit">Kaydet</button>
+  </form>
+  <hr class="my-4">
+  <h2 class="h5 kd-baslik">Verilerim</h2>
+  <p class="small text-secondary">KVKK kapsamında verilerinin bir kopyasını alabilir veya hesabını silebilirsin.</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-kd-lacivert btn-sm" href="{{ url_for('hesap.veri_indir') }}">Verilerimi indir (JSON)</a>
+    {% if current_user.rol != 'yonetici' %}<a class="btn btn-outline-danger btn-sm" href="{{ url_for('hesap.sil') }}">Hesabımı sil</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

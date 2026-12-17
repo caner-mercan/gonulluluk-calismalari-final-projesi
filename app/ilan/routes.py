@@ -1,0 +1,118 @@
+from flask import abort, flash, g, redirect, render_template, request, url_for
+from sqlalchemy import func, select
+
+from ..auth.utils import login_required, role_required
+from ..extensions import db
+from ..models import AcilCagri, Bildirim, utcnow
+from ..sabitler import ILLER, KAN_GRUPLARI
+from . import bp, servis
+from .forms import IlanForm
+
+SAYFA_BOYUTU = 20
+
+
+@bp.get("/ilanlar")
+@login_required
+def liste():
+    """UC-04: aktif çağrılar. İletişim bilgisi listede hiç gösterilmez."""
+    sehir = request.args.get("sehir", "")
+    kan = request.args.get("kan_grubu", "")
+    sehir = sehir if sehir in ILLER else ""
+    kan = kan if kan in KAN_GRUPLARI else ""
+    try:
+        sayfa = max(1, int(request.args.get("sayfa", 1)))
+    except ValueError:
+        sayfa = 1
+
+    sorgu = servis.aktif_ilanlar()
+    if sehir:
+        sorgu = sorgu.where(AcilCagri.sehir == sehir)
+    if kan:
+        sorgu = sorgu.where(AcilCagri.kan_grubu == kan)
+    toplam = db.session.scalar(select(func.count()).select_from(sorgu.subquery()))
+    ilanlar = db.session.scalars(
+        sorgu.order_by(AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
+        .limit(SAYFA_BOYUTU).offset((sayfa - 1) * SAYFA_BOYUTU)
+    ).all()
+    eslesenler = set(db.session.scalars(
+        select(Bildirim.cagri_id).where(Bildirim.kullanici_id == g.user.kullanici_id)
+    ))
+    return render_template(
+        "ilan/liste.html", ilanlar=ilanlar, eslesenler=eslesenler, sehir=sehir, kan=kan,
+        sayfa=sayfa, toplam=toplam, sayfa_sayisi=max(1, -(-toplam // SAYFA_BOYUTU)),
+        iller=ILLER, kan_gruplari=KAN_GRUPLARI,
+    )
+
+
+@bp.route("/ilan/yeni", methods=["GET", "POST"])
+@role_required("talep_sahibi")
+def yeni():
+    form = IlanForm()
+    if request.method == "GET":
+        form.sehir.data = g.user.sehir
+    if form.validate_on_submit():
+        try:
+            servis.ilan_olustur(
+                g.user, sehir=form.sehir.data, kan_grubu=form.kan_grubu.data, kurum_adi=form.kurum_adi.data,
+                iletisim=form.iletisim.data, aciklama=form.aciklama.data,
+                gecerlilik_saat=int(form.gecerlilik_saat.data),
+            )
+        except servis.IlanHatasi as e:
+            form.form_errors.append(str(e))
+        else:
+            flash("İlanın alındı. Yönetici onayından sonra eşleşen gönüllülere iletilecek.", "success")
+            return redirect(url_for("ilan.ilanlarim"))
+    return render_template("ilan/yeni.html", form=form), (400 if form.errors else 200)
+
+
+@bp.get("/ilanlarim")
+@role_required("talep_sahibi")
+def ilanlarim():
+    """F-12: kullanıcı yalnızca kendi ilanlarını görür."""
+    ilanlar = db.session.scalars(
+        select(AcilCagri).where(AcilCagri.olusturan_id == g.user.kullanici_id)
+        .order_by(AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
+    ).all()
+    return render_template("ilan/ilanlarim.html", ilanlar=ilanlar, simdi=utcnow())
+
+
+@bp.get("/ilan/<int:cagri_id>")
+@login_required
+def detay(cagri_id):
+    cagri = db.get_or_404(AcilCagri, cagri_id)
+    kullanici = g.user
+    sahibi = cagri.olusturan_id == kullanici.kullanici_id
+    herkese_acik = cagri.durum == "aktif" and cagri.son_gecerlilik > utcnow()
+    bildirim = db.session.scalar(
+        select(Bildirim).where(
+            Bildirim.kullanici_id == kullanici.kullanici_id, Bildirim.cagri_id == cagri.cagri_id
+        )
+    )
+    if not (sahibi or kullanici.yonetici_mi or herkese_acik or bildirim):
+        abort(404)  # yayında olmayan ilanın varlığı başkalarına sızdırılmaz
+    # İletişim: yalnızca sahibine, yöneticiye veya (ilan hâlâ yayındaysa) eşleşen gönüllüye
+    iletisim_goster = sahibi or kullanici.yonetici_mi or (herkese_acik and bildirim is not None)
+    if bildirim is not None and not bildirim.okundu:
+        bildirim.okundu = True
+        db.session.commit()
+    return render_template(
+        "ilan/detay.html", cagri=cagri, iletisim_goster=iletisim_goster, sahibi=sahibi,
+        eslesti=bildirim is not None, herkese_acik=herkese_acik,
+    )
+
+
+@bp.post("/ilan/<int:cagri_id>/kapat")
+@login_required
+def kapat(cagri_id):
+    cagri = db.get_or_404(AcilCagri, cagri_id)
+    islem = request.form.get("islem", "")
+    try:
+        servis.kapat(cagri, g.user, islem)
+    except PermissionError:
+        abort(403)
+    except servis.IlanHatasi as e:
+        flash(str(e), "warning")
+    else:
+        flash("İlan kapatıldı.", "success")
+    sahibi = cagri.olusturan_id == g.user.kullanici_id
+    return redirect(url_for("ilan.ilanlarim") if sahibi else url_for("admin.ilanlar"))

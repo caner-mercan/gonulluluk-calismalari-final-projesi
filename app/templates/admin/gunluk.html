@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_rozet.html" import sayfalama %}
+{% block title %}Yönetici · Denetim günlüğü{% endblock %}
+{% block content %}
+<h1 class="h3 kd-baslik mb-1">Denetim günlüğü</h1>
+<p class="text-secondary">Salt okunur kayıt. Satırlar düzenlenemez ve silinemez (veritabanı tetikleyicisiyle korunur).</p>
+<form method="get" class="row g-2 align-items-end mb-3" aria-label="Günlüğü filtrele">
+  <div class="col-12 col-sm-4 col-md-3">
+    <label class="form-label" for="g-tur">İşlem türü</label>
+    <select class="form-select" id="g-tur" name="islem_turu">
+      <option value="">Tümü</option>
+      {% for t in turler %}<option value="{{ t }}" {{ 'selected' if t == tur }}>{{ t }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-sm-4 col-md-3"><label class="form-label" for="g-bas">Başlangıç</label><input class="form-control" type="date" id="g-bas" name="baslangic" value="{{ baslangic }}"></div>
+  <div class="col-6 col-sm-4 col-md-3"><label class="form-label" for="g-bit">Bitiş</label><input class="form-control" type="date" id="g-bit" name="bitis" value="{{ bitis }}"></div>
+  <div class="col-12 col-md-3"><button class="btn btn-kd-lacivert w-100" type="submit">Filtrele</button></div>
+</form>
+{% if satirlar %}
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+  <caption class="visually-hidden">Yönetici işlem günlüğü</caption>
+  <thead><tr><th scope="col">Zaman</th><th scope="col">Yönetici</th><th scope="col">İşlem</th><th scope="col">İlan</th><th scope="col">Ayrıntı</th></tr></thead>
+  <tbody>
+  {% for log, ad in satirlar %}
+    <tr><td class="text-nowrap">{{ log.islem_tarihi|yerel }}</td><td>{{ ad }}</td><td><span class="badge text-bg-dark">{{ log.islem_turu }}</span></td>
+        <td>{% if log.hedef_cagri_id %}#{{ log.hedef_cagri_id }}{% else %}—{% endif %}</td><td>{{ log.islem_detayi or '—' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="text-secondary small">{{ toplam }} kayıt</div>
+{{ sayfalama(sayfa, sayfa_sayisi) }}
+{% else %}
+<div class="kd-bos">Bu filtreyle günlük kaydı yok.</div>
+{% endif %}
+{% endblock %}
