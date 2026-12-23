@@ -31,7 +31,7 @@ Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri ü
   - **Bitti tanımı:** Yeniden başlatma sonrası ilanlar ve kullanıcılar yerinde; geri yükleme çalışıyor
 - [ ] **B7-05** · Gün 23–24 · **Caner** · ~2–3 saat — 5 kişilik görev tabanlı kullanılabilirlik testi: kayıt, ilan aç, çağrı bul, bağış kaydet, ilanı kapat
   - **Bitti tanımı:** Yardımsız tamamlama ≥ %80 (4/5); notlar kayıtlı
-- [ ] **B7-06** · Gün 24 — Test bulgularına göre düzeltme turu; §16 ölçüm betiği (test gönüllü sayısı, moderasyon süresi, eşleşme, bildirim, süre sonu)
+- [ ] **B7-06** · Gün 24 · **Soykan ve Caner** — Test bulgularına göre düzeltme turu; §16 ölçüm betiği (test gönüllü sayısı, moderasyon süresi, eşleşme, bildirim, süre sonu)
   - **Bitti tanımı:** Her metrik için ölçülmüş değer
 
 ## Bu fazın çıktısı

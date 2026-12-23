@@ -2,6 +2,8 @@
 
 Projeyi geliştirmek için hazırlanmış, **8 fazlı**, 28 günlük plan. Her faz bir çalışma oturumudur. Plan, rapor v4.0'ın §12 takvimine bağlıdır ve **kalıcı veri + her ortamda çalışma** şartını baştan içerir.
 
+**Proje ekibi:** Soykan Gülelçin, Caner Mercan
+
 **Başlangıç tarihi (Gün 1):** `____ / ____ / 2026` ← doldur.
 
 ## 1. Teknik hedef: kalıcı ve her ortamda çalışan sistem
