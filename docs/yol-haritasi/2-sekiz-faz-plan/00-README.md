@@ -1,6 +1,6 @@
-# KanDostum · Claude ile Geliştirme Roadmap'i
+# KanDostum · Geliştirme Roadmap'i
 
-Projeyi bu sohbet ortamında Claude ile geliştirmek için hazırlanmış, **8 fazlı**, 28 günlük plan. Her faz bir çalışma oturumudur. Plan, rapor v4.0'ın §12 takvimine bağlıdır ve **kalıcı veri + her ortamda çalışma** şartını baştan içerir.
+Projeyi geliştirmek için hazırlanmış, **8 fazlı**, 28 günlük plan. Her faz bir çalışma oturumudur. Plan, rapor v4.0'ın §12 takvimine bağlıdır ve **kalıcı veri + her ortamda çalışma** şartını baştan içerir.
 
 **Başlangıç tarihi (Gün 1):** `____ / ____ / 2026` ← doldur.
 
@@ -16,13 +16,13 @@ Projeyi bu sohbet ortamında Claude ile geliştirmek için hazırlanmış, **8 f
 
 ## 2. Nasıl çalışacağız (oturum döngüsü)
 
-1. **Her faz yeni bir sohbet açarak** başlar. İlk mesajda ilgili faz dosyasındaki *hazır başlangıç promptu*, son zip ve (varsa) hata listesi eklenir. Uzun sohbetlerde bağlam dolar, bu yüzden Claude'un önceki sohbeti hatırlamasına güvenme.
-2. Claude önce `pytest` çalıştırıp durumu raporlar, sonra görevleri yapar ve her görevin bitti tanımını testle kanıtlar.
-3. **Her oturum sonunda** Claude güncel zip'i ve `CHANGELOG.md`'yi verir. Sen zip'i indirirsin ve GitHub'a push edersin.
-4. Bu oturumda Claude'un GitHub deposuna yazma erişimi yok. Push'u sen yapmalısın; yapılandırma sorununu ayrıca çözebilirsin.
+1. **Her faz yeni bir sohbet açarak** başlar. İlk mesajda ilgili faz dosyasındaki *hazır başlangıç promptu*, son zip ve (varsa) hata listesi eklenir. Uzun sohbetlerde bağlam dolar, bu yüzden önceki sohbetin hatırlanmasına güvenme.
+2. Önce `pytest` çalıştırılıp durum raporlanır, sonra görevler yapılır ve her görevin bitti tanımı testle kanıtlanır.
+3. **Her oturum sonunda** güncel zip ve `CHANGELOG.md` alınır. Sen zip'i indirirsin ve GitHub'a push edersin.
+4. Bu oturumda GitHub deposuna yazma erişimi yok. Push'u sen yapmalısın; yapılandırma sorununu ayrıca çözebilirsin.
 5. Oturum ortamındaki dosyalar kalıcı değildir (en fazla yaklaşık 30 gün, garanti yok). **Zip tek gerçek yedektir.**
-6. Hesap açma, parola, anahtar ve ödeme bilgisi **sana aittir**; Claude'a yazılmaz. Claude yalnızca dosya ve komutları hazırlar.
-7. Claude'un ağ erişimi sınırlıdır: canlı yayın, deploy ve GitHub işlemleri senin ortamında yapılır.
+6. Hesap açma, parola, anahtar ve ödeme bilgisi **sana aittir**; sohbete yazılmaz.
+7. Oturum ortamının ağ erişimi sınırlıdır: canlı yayın, deploy ve GitHub işlemleri senin ortamında yapılır.
 
 ## 3. Faz özeti
 
@@ -48,7 +48,7 @@ Projeyi bu sohbet ortamında Claude ile geliştirmek için hazırlanmış, **8 f
 | 3 | 15–21 | Faz 5, 6 | Tüm işlevler, güvenlik ve performans ölçümleri |
 | 4 | 22–28 | Faz 7, 8 | Canlı ve kalıcı sistem, kullanıcı testi, final rapor ve sunum |
 
-## 5. Senin ve Caner'in işleri (Claude'un yapamayacağı)
+## 5. Senin ve Caner'in işleri
 
 | Görev | Kim | Ne zaman | Süre |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Projeyi bu sohbet ortamında Claude ile geliştirmek için hazırlanmış, **8 f
 | B7-01 Barındırma ve yönetilen PostgreSQL hesabını kendin aç (ör. Render / Ra… | Soykan | Gün 22 | 45 dk |
 | B7-03 Dağıt: veritabanı adresini ortam değişkenine ekle, `flask db upgrade`,… | Soykan | Gün 22 | 60 dk |
 | B7-04 Kalıcılık kanıtı: uygulamayı yeniden başlat, veriler duruyor mu; yedek… | Soykan | Gün 23 | 45 dk |
-| B7-05 5 kişilik görev tabanlı kullanılabilirlik testi (görev formunu Claude … | Caner | Gün 23 | 2–3 saat |
+| B7-05 5 kişilik görev tabanlı kullanılabilirlik testi … | Caner | Gün 23 | 2–3 saat |
 | B8-05 Caner ile iki tur sunum provası; demo ekran kaydını al | Soykan | Gün 27 | 90 dk |
 | B8-07 GitHub'a son push, v1.0 etiketi, rapor PDF'i ve teslim | Soykan | Gün 28 | 45 dk |
 

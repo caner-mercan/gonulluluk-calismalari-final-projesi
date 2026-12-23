@@ -16,21 +16,21 @@ Bağış geçmişi ve sayaç, hesap silme (unutulma hakkı) ve tüm arayüzün m
 
 ## Görevler (haftalara ve günlere göre)
 
-Sorumlu: **Claude** kodu ve belgeyi üretir ve test eder; **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri üstlenir. Kutuları bitirdikçe işaretle.
+Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri üstlenir. Kutuları bitirdikçe işaretle.
 
 ### Hafta 3 (Gün 15–21)
 
-- [ ] **B5-01** · Gün 15 · **Claude** — Bağış kaydı (UC-05) ve gün sayacı; bilgi notu
+- [ ] **B5-01** · Gün 15 — Bağış kaydı (UC-05) ve gün sayacı; bilgi notu
   - **Bitti tanımı:** Gelecek tarih reddi; yalnızca kendi kaydını görme / silme; sayaç doğru
-- [ ] **B5-02** · Gün 15–16 · **Claude** — Bağış geçmişi ekranı ve dairesel sayaç; tüm ekranları mockup ile hizala
+- [ ] **B5-02** · Gün 15–16 — Bağış geçmişi ekranı ve dairesel sayaç; tüm ekranları mockup ile hizala
   - **Bitti tanımı:** Sayaç yalnızca geçen süreyi gösteriyor; tıbbi uygunluk ifadesi yok
-- [ ] **B5-03** · Gün 16 · **Claude** — Hesap ve veri silme (UC-11): parola ile yeniden doğrulama, iki aşamalı onay
+- [ ] **B5-03** · Gün 16 — Hesap ve veri silme (UC-11): parola ile yeniden doğrulama, iki aşamalı onay
   - **Bitti tanımı:** Gönüllü verisi siliniyor; talep sahibinin ilanı anonim kalıyor; iki veritabanında testli
-- [ ] **B5-04** · Gün 17 · **Claude** — Erişilebilirlik ve mobil düzeltmeleri: etiketler, kontrast, klavye, 360 px, boş durumlar
+- [ ] **B5-04** · Gün 17 — Erişilebilirlik ve mobil düzeltmeleri: etiketler, kontrast, klavye, 360 px, boş durumlar
   - **Bitti tanımı:** Eksik etiket ve düşük kontrast sıfır
 - [ ] **B5-05** · Gün 17 · **Caner** · ~60 dk — Arayüz ve Türkçe metin gözden geçirmesi (yazım, ton, tıbbi uyarı metinleri)
-  - **Bitti tanımı:** Düzeltme listesi Claude'a verildi
-- [ ] **B5-06** · Gün 18 · **Claude** — Demo veritabanı (gerçekçi örnek veri), README ve kurulum kılavuzu taslağı
+  - **Bitti tanımı:** Düzeltme listesi hazır
+- [ ] **B5-06** · Gün 18 — Demo veritabanı (gerçekçi örnek veri), README ve kurulum kılavuzu taslağı
   - **Bitti tanımı:** Temiz bilgisayarda kılavuzla kurulum deneniyor
 
 ## Bu fazın çıktısı
@@ -59,7 +59,7 @@ Hesap silme geri alınamaz; onay akışı ve testler bu yüzden zorunlu.
 
 ## Oturum sonu
 
-Claude'dan şunları iste: projenin **güncel zip'i**, `CHANGELOG.md`'ye bu fazın eklenmesi ve açık kalan maddelerin listesi. Zip'i indirip GitHub'a push et.
+Şunları hazırla: projenin **güncel zip'i**, `CHANGELOG.md`'ye bu fazın eklenmesi ve açık kalan maddelerin listesi. Zip'i indirip GitHub'a push et.
 
 ---
 Roadmap özeti: 00-README · Sonraki: Faz 6

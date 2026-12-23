@@ -16,22 +16,22 @@
 
 ## Görevler (haftalara ve günlere göre)
 
-Sorumlu: **Claude** kodu ve belgeyi üretir ve test eder; **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri üstlenir. Kutuları bitirdikçe işaretle.
+Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri üstlenir. Kutuları bitirdikçe işaretle.
 
 ### Hafta 2 (Gün 8–14)
 
-- [ ] **B3-01** · Gün 8 · **Claude** — İlan servis katmanı ve durum makinesi (incelemede → aktif / reddedildi → karşılandı / iptal / suresi_doldu)
+- [ ] **B3-01** · Gün 8 — İlan servis katmanı ve durum makinesi (incelemede → aktif / reddedildi → karşılandı / iptal / suresi_doldu)
   - **Bitti tanımı:** Yalnızca izinli geçişler çalışıyor; geçersiz geçiş hata veriyor ve testli
-- [ ] **B3-02** · Gün 8 · **Claude** — İlan formu (UC-07): doğrulama, mahremiyet ve tıbbi uyarı metinleri, geçerlilik seçici
+- [ ] **B3-02** · Gün 8 — İlan formu (UC-07): doğrulama, mahremiyet ve tıbbi uyarı metinleri, geçerlilik seçici
   - **Bitti tanımı:** İlan 'incelemede' kaydediliyor; hasta adı / tanı yazılmaması uyarısı ve tıbbi uyarı görünür
-- [ ] **B3-03** · Gün 9 · **Claude** — Yönetici onay kuyruğu (UC-08): onayla / reddet, zorunlu red gerekçesi, `yonetici_log`
+- [ ] **B3-03** · Gün 9 — Yönetici onay kuyruğu (UC-08): onayla / reddet, zorunlu red gerekçesi, `yonetici_log`
   - **Bitti tanımı:** Onaylanmayan ilan listelerde yok; her işlem günlüğe yazılıyor
-- [ ] **B3-04** · Gün 10 · **Claude** — 'İlanlarım' sayfası ve kapatma (UC-09); yöneticinin tüm ilanları kapatabilmesi
+- [ ] **B3-04** · Gün 10 — 'İlanlarım' sayfası ve kapatma (UC-09); yöneticinin tüm ilanları kapatabilmesi
   - **Bitti tanımı:** Kullanıcı yalnızca kendi ilanını görür; başkasının ilanında 403
-- [ ] **B3-05** · Gün 10 · **Claude** — Süre sonu (UC-10): listeleme filtresi + `flask expire-calls` komutu
+- [ ] **B3-05** · Gün 10 — Süre sonu (UC-10): listeleme filtresi + `flask expire-calls` komutu
   - **Bitti tanımı:** Süresi geçmiş ilan hiçbir listede çıkmıyor
   - Yayında bu komut zamanlanmış görev (cron) olarak çalıştırılır; Faz 7'de kurulur
-- [ ] **B3-06** · Gün 11 · **Claude** — Denetim günlüğü sayfası (UC-12) ve ilan akışı testleri
+- [ ] **B3-06** · Gün 11 — Denetim günlüğü sayfası (UC-12) ve ilan akışı testleri
   - **Bitti tanımı:** Günlük salt okunur; filtre çalışıyor
 - [ ] **B3-07** · Gün 11 · **Soykan** · ~30 dk — Moderasyon kontrol listesi (K1–K5) son hali; 5–6 test ilanı aç, onayla, reddet
   - **Bitti tanımı:** **Gate 3:** onay akışı elle denendi
@@ -62,7 +62,7 @@ Durum geçişleri dağılırsa tutarsızlık çıkar; bu yüzden tek fonksiyon v
 
 ## Oturum sonu
 
-Claude'dan şunları iste: projenin **güncel zip'i**, `CHANGELOG.md`'ye bu fazın eklenmesi ve açık kalan maddelerin listesi. Zip'i indirip GitHub'a push et.
+Şunları hazırla: projenin **güncel zip'i**, `CHANGELOG.md`'ye bu fazın eklenmesi ve açık kalan maddelerin listesi. Zip'i indirip GitHub'a push et.
 
 ---
 Roadmap özeti: 00-README · Sonraki: Faz 4
