@@ -16,22 +16,22 @@ Uygulamayı gerçek bir ortama alıp **veri kalıcılığını kanıtlamak** ve 
 
 ## Görevler (haftalara ve günlere göre)
 
-Sorumlu: **Claude** kodu ve belgeyi üretir ve test eder; **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri üstlenir. Kutuları bitirdikçe işaretle.
+Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri üstlenir. Kutuları bitirdikçe işaretle.
 
 ### Hafta 4 (Gün 22–28)
 
 - [ ] **B7-01** · Gün 22 · **Soykan** · ~45 dk — Barındırma ve yönetilen PostgreSQL hesabını kendin aç (ör. Render / Railway + Neon / Supabase); ücretsiz katman koşullarını güncel olarak kontrol et
   - **Bitti tanımı:** Hesap hazır, veritabanı adresi elinde
-  - Parola, ödeme ve anahtar bilgilerini Claude'a yazma
-- [ ] **B7-02** · Gün 22 · **Claude** — Üretim ayarları: gunicorn, ortam değişkenleri listesi, sağlık kontrolü, dağıtım dosyaları, `flask create-admin` komutu, zamanlanmış `expire-calls`, yedek betiği (pg_dump)
+  - Parola, ödeme ve anahtar bilgilerini sohbete yazma
+- [ ] **B7-02** · Gün 22 — Üretim ayarları: gunicorn, ortam değişkenleri listesi, sağlık kontrolü, dağıtım dosyaları, `flask create-admin` komutu, zamanlanmış `expire-calls`, yedek betiği (pg_dump)
   - **Bitti tanımı:** Dağıtım adımları README'de adım adım
 - [ ] **B7-03** · Gün 22–23 · **Soykan** · ~60 dk — Dağıt: veritabanı adresini ortam değişkenine ekle, `flask db upgrade`, ilk yöneticiyi oluştur
   - **Bitti tanımı:** Uygulama herkese açık adreste açılıyor
-- [ ] **B7-04** · Gün 23 · **Soykan** · ~45 dk — Kalıcılık kanıtı: uygulamayı yeniden başlat, veriler duruyor mu; yedekten geri yükleme dene (Claude'un betiğiyle)
+- [ ] **B7-04** · Gün 23 · **Soykan** · ~45 dk — Kalıcılık kanıtı: uygulamayı yeniden başlat, veriler duruyor mu; yedekten geri yükleme dene (hazır betikle)
   - **Bitti tanımı:** Yeniden başlatma sonrası ilanlar ve kullanıcılar yerinde; geri yükleme çalışıyor
-- [ ] **B7-05** · Gün 23–24 · **Caner** · ~2–3 saat — 5 kişilik görev tabanlı kullanılabilirlik testi (görev formunu Claude hazırlar): kayıt, ilan aç, çağrı bul, bağış kaydet, ilanı kapat
+- [ ] **B7-05** · Gün 23–24 · **Caner** · ~2–3 saat — 5 kişilik görev tabanlı kullanılabilirlik testi: kayıt, ilan aç, çağrı bul, bağış kaydet, ilanı kapat
   - **Bitti tanımı:** Yardımsız tamamlama ≥ %80 (4/5); notlar kayıtlı
-- [ ] **B7-06** · Gün 24 · **Claude** — Test bulgularına göre düzeltme turu; §16 ölçüm betiği (test gönüllü sayısı, moderasyon süresi, eşleşme, bildirim, süre sonu)
+- [ ] **B7-06** · Gün 24 — Test bulgularına göre düzeltme turu; §16 ölçüm betiği (test gönüllü sayısı, moderasyon süresi, eşleşme, bildirim, süre sonu)
   - **Bitti tanımı:** Her metrik için ölçülmüş değer
 
 ## Bu fazın çıktısı
@@ -59,7 +59,7 @@ Dağıtım dosyaları, yedek / geri yükleme betikleri, canlı adres, kullanıla
 
 ## Oturum sonu
 
-Claude'dan şunları iste: projenin **güncel zip'i**, `CHANGELOG.md`'ye bu fazın eklenmesi ve açık kalan maddelerin listesi. Zip'i indirip GitHub'a push et.
+Şunları hazırla: projenin **güncel zip'i**, `CHANGELOG.md`'ye bu fazın eklenmesi ve açık kalan maddelerin listesi. Zip'i indirip GitHub'a push et.
 
 ---
 Roadmap özeti: 00-README · Sonraki: Faz 8

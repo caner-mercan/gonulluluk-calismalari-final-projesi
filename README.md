@@ -15,7 +15,7 @@ hangisinin kullanılacağını `DATABASE_URL` belirler, kod ve migration'lar ayn
 ├── CHANGELOG.md                                            → fazlarda neler yapıldı
 └── docs/
     ├── yol-haritasi/1-yedi-faz-plan/       ilk 7 fazlık plan (md + pdf)
-    ├── yol-haritasi/2-sekiz-faz-claude/    güncel 8 fazlık plan
+    ├── yol-haritasi/2-sekiz-faz-plan/      güncel 8 fazlık plan
     ├── teslim/                             Sprint 1 teslim dosyaları, şema
     └── TEST_RAPORU.md · ekran/             Faz 6 sonuçları
 ```
