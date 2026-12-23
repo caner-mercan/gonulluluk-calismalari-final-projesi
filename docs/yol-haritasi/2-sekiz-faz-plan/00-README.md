@@ -71,6 +71,19 @@ Projeyi geliştirmek için hazırlanmış, **8 fazlı**, 28 günlük plan. Her f
 
 Toplam: Soykan ve Caner'in işleri kısa ve belirli, ama **kullanıcı testi (B7-05)** ve **dağıtım (B7-01…B7-04)** gerçek vakit alır; takvimde buna yer bırak.
 
+### Faz kontrolü ve sunumda anlatım
+
+Bu tablo kodu kimin yazdığını değil, fazı kimin kontrol edip sunumda anlatacağını gösterir.
+
+| Faz | Konu | Kontrol ve anlatım |
+|---|---|---|
+| 1 | Temel kurulum ve veri katmanı | Soykan |
+| 2 | Kimlik, roller ve arayüz | Caner |
+| 3 | İlan ve moderasyon | Soykan |
+| 4 | Eşleştirme ve bildirimler | Caner |
+| 5 | Bağış takibi ve veri hakları | Caner |
+| 6 | Güvenlik, performans ve test | Soykan |
+
 ## 6. Kesinti listesi (zaman yetmezse, bu sırayla)
 
 1. E-posta bildirimi (B4-04) ve giriş deneme sınırı.
