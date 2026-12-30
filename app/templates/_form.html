@@ -9,8 +9,19 @@
   {% else %}
   <label class="form-label" for="{{ f.id }}">{{ f.label.text }}</label>
   {% set sinif = ('form-select' if f.type == 'SelectField' else 'form-control') + (' is-invalid' if f.errors else '') %}
+  {% if f.type == 'PasswordField' %}
+  <div class="kd-parola">
+    {{ f(class_=sinif, **kwargs) }}
+    <button class="kd-goz" type="button" aria-label="Parolayı göster" aria-pressed="false" aria-controls="{{ f.id }}" title="Parolayı göster" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="kd-goz-cizgi" d="M4 4l16 16"/>
+      </svg>
+    </button>
+  </div>
+  {% else %}
   {{ f(class_=sinif, **kwargs) }}
-  {% for h in f.errors %}<div class="invalid-feedback">{{ h }}</div>{% endfor %}
+  {% endif %}
+  {% for h in f.errors %}<div class="invalid-feedback d-block">{{ h }}</div>{% endfor %}
   {% endif %}
   {% if yardim %}<div class="form-text">{{ yardim }}</div>{% endif %}
 </div>

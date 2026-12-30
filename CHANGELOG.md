@@ -6,6 +6,7 @@
 - Süresi dolmuş ama henüz işaretlenmemiş ilanlar 3 ilan sınırına ve mükerrer denetimine takılmaz.
 - Açıklamaya telefon yazılınca T.C. kimlik uyarısı yerine doğru yönlendirme gösterilir (açıklama herkese açık olduğu için telefon kabul edilmez).
 - Parola değiştirme ekranı ve `flask reset-password` komutu.
+- Parola kutularına göster / gizle (göz) düğmesi.
 - **Parolamı unuttum:** e-postayla 30 dakika geçerli, tek kullanımlık yenileme bağlantısı (Brevo API veya SMTP). Kayıtlı olmayan e-posta belli edilmez; istek sınırı vardır.
 - Parola değişince diğer cihazlardaki oturumlar kapanır (bu sürümde açık oturumlar bir kez yeniden giriş ister).
 - `scripts/yedek.py`: PostgreSQL yedek alma ve boş veritabanına geri yükleme.

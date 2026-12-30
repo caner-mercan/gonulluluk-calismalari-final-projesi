@@ -73,3 +73,12 @@ a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.list-grou
 a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.list-group-item):hover { color: #084298; }
 .text-secondary, .text-muted { color: var(--kd-soluk) !important; }
 .kd-nav .text-white-50 { color: #d3dbe6 !important; }
+
+/* Parola göster / gizle düğmesi */
+.kd-parola { position: relative; }
+.kd-parola .form-control { padding-right: 3rem; background-image: none; }
+.kd-parola input::-ms-reveal, .kd-parola input::-ms-clear { display: none; }
+.kd-goz { position: absolute; top: 0; right: 0; width: 2.75rem; height: 100%; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #55627a; }
+.kd-goz[hidden] { display: none; }
+.kd-goz:focus-visible { outline: 2px solid #0a58ca; outline-offset: -3px; border-radius: .375rem; }
+.kd-goz[aria-pressed="true"] .kd-goz-cizgi { display: none; }

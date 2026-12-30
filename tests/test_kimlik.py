@@ -184,6 +184,12 @@ def test_giristen_sonra_asil_sayfaya_donulur(client, kullanici_olustur):
     assert r.headers["Location"].endswith("/profil")
 
 
+def test_parola_kutularinda_goster_dugmesi_var(client):
+    assert client.get("/giris").get_data(as_text=True).count('class="kd-goz"') == 1
+    assert client.get("/kayit").get_data(as_text=True).count('class="kd-goz"') == 2
+    assert client.get("/static/js/parola-goster.js").status_code == 200
+
+
 def test_gonullu_ve_talep_sahibi_yonetici_sayfasina_giremez(client, kullanici_olustur):
     for rol in ("gonullu", "talep_sahibi"):
         k = kullanici_olustur(rol=rol)
