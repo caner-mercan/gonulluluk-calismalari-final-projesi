@@ -58,6 +58,7 @@ def parola():
             return render_template("hesap/parola.html", form=form), 401
         g.user.set_password(form.yeni_sifre.data)
         db.session.commit()
+        session["parola_izi"] = g.user.parola_izi()  # bu oturum sürer, diğer cihazlardakiler kapanır
         sinir.basarili(g.user.eposta)
         flash("Parolan değiştirildi.", "success")
         return redirect(url_for("profil.profil"))

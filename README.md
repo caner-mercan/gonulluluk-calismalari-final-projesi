@@ -92,6 +92,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `test_esleme_bildirim.py` | eşleştirme, aktif çağrı listesi, bildirimler, iletişim gizliliği, e-posta |
 | `test_bagis_hesap.py` | bağış kaydı ve sayaç, hesap/veri silme, veri indirme |
 | `test_parola.py` | parola değiştirme, deneme sınırı, `reset-password` komutu |
+| `test_sifirlama.py` | e-posta ile parola yenileme: tek kullanım, süre, gizlilik, istek sınırı |
 | `test_guvenlik.py` | giriş deneme sınırı, rol × sayfa yetki matrisi, XSS, SQL enjeksiyonu, CSRF, başlıklar |
 
 Ölçüm betikleri: `scripts/performans.py` (sayfa süreleri) ve `scripts/erisilebilirlik.py` (axe-core). Sonuçlar: `docs/TEST_RAPORU.md`.
@@ -115,7 +116,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (259 test)
+tests/          pytest (268 test)
 scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği
@@ -130,7 +131,8 @@ iletişim bilgisi yalnızca ilan sahibine, yöneticiye ve eşleşen gönüllüye
 
 ## 8. Bilinen sınırlar
 
-- E-postayla "şifremi unuttum" yoktur (ücretsiz sunucu SMTP'yi engeller); parola profilden değiştirilir, unutulursa yönetici `flask reset-password` çalıştırır.
+- "Parolamı unuttum" için Brevo ayarları gerekir (`docs/DEPLOY.md`, 5. adım); ayar yoksa ekran yöneticiye yönlendirir, yönetici `flask reset-password` çalıştırabilir.
+- Gönderen kendi alan adınız değilse yenileme e-postaları spam klasörüne düşebilir.
 - Yönetici kendi açtığı ilanı da onaylayabilir; bu işlem günlüğe yazılır.
 - KVKK aydınlatma metni **taslaktır**; veri sorumlusu bilgisi hukuki danışmanlıkla doldurulmalı.
 - Reverse proxy arkasında IP sınırının doğru çalışması için `GUVENILIR_PROXY_SAYISI=1` (vekil sayısı) ayarla; uygulama doğrudan internete açıksa 0 bırak, yoksa X-Forwarded-For ile sınır atlatılabilir.

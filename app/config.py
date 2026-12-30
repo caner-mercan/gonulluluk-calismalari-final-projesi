@@ -53,13 +53,15 @@ def build_config(env_name=None):
         "MAX_CONTENT_LENGTH": 64 * 1024,  # formlar küçüktür
         # İsteğe bağlı e-posta bildirimi: varsayılan KAPALI
         "EPOSTA_BILDIRIM": _bool(os.environ.get("EPOSTA_BILDIRIM"), False),
+        "BREVO_API_KEY": os.environ.get("BREVO_API_KEY", "").strip(),
         "SMTP_HOST": os.environ.get("SMTP_HOST", ""),
         "SMTP_PORT": int(os.environ.get("SMTP_PORT", "587")),
         "SMTP_KULLANICI": os.environ.get("SMTP_KULLANICI", ""),
         "SMTP_PAROLA": os.environ.get("SMTP_PAROLA", ""),
         "SMTP_TLS": _bool(os.environ.get("SMTP_TLS"), True),
-        "EPOSTA_GONDEREN": os.environ.get("EPOSTA_GONDEREN", "kandostum@localhost"),
-        "UYGULAMA_URL": os.environ.get("UYGULAMA_URL", ""),
+        "EPOSTA_GONDEREN": os.environ.get("EPOSTA_GONDEREN", "kandostum@localhost").strip(),
+        "UYGULAMA_URL": os.environ.get("UYGULAMA_URL", "").strip(),
+        "SIFIRLAMA_DAKIKA": 30,  # parola yenileme bağlantısının ömrü
     }
     if env_name == "testing":
         cfg["TESTING"] = True

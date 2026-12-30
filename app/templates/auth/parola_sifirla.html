@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_form.html" import alan %}
+{% block title %}Yeni Parola{% endblock %}
+{% block content %}
+<div class="kd-form mx-auto">
+  <h1 class="h3 kd-baslik mb-3">Yeni parola belirle</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ alan(form.sifre, autocomplete='new-password', yardim='En az 8 karakter; en az bir harf ve bir rakam.') }}
+    {{ alan(form.sifre_tekrar, autocomplete='new-password') }}
+    <button class="btn btn-kd w-100" type="submit">Parolayı kaydet</button>
+  </form>
+</div>
+{% endblock %}

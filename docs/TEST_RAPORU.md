@@ -72,8 +72,10 @@ Ekran görüntüleri: `docs/ekran/`. Not: axe otomatik denetim kuralların bir k
 ## 6. Güncelleme (30.12.2026)
 
 İlan açma yetkisi, süresi dolan ilan sınırı, parola değiştirme ve yedek betiği eklendikten sonra: SQLite **259 geçti**, PostgreSQL 16 **258 geçti, 1 atlandı**.
+E-posta ile parola yenileme eklendikten sonra: SQLite **268 geçti**, PostgreSQL 16 **267 geçti, 1 atlandı** (e-posta servisi testte sahte sunucuyla denendi).
 `scripts/yedek.py` ile PostgreSQL 16'da yedek alındı ve boş veritabanına geri yüklendi (örnek veri; canlı veritabanında henüz denenmedi).
-Yukarıdaki performans ve axe ölçümleri 17.12.2026 sürümüne aittir.
+Erişilebilirlik taraması yeni sayfalarla yinelendi: 17 sayfa × 2 görünüm (axe-core 4.14.1), **0 ihlal**. Ekran görüntüleri yenilendi.
+Yukarıdaki performans ölçümleri 17.12.2026 sürümüne aittir.
 
 ## 7. Doğrulanamayanlar
 

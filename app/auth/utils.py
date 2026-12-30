@@ -8,13 +8,13 @@ from ..models import Kullanici
 
 
 def yukle_kullanici():
-    """Her istekte oturumdaki kullanıcıyı yükler; pasif/silinmiş hesapta oturumu sonlandırır."""
+    """Her istekte oturumdaki kullanıcıyı yükler; pasif/silinmiş hesapta veya parola değiştiyse oturumu sonlandırır."""
     g.user = None
     uid = session.get("user_id")
     if uid is None:
         return
     kullanici = db.session.get(Kullanici, uid)
-    if kullanici is None or not kullanici.aktif_mi:
+    if kullanici is None or not kullanici.aktif_mi or session.get("parola_izi") != kullanici.parola_izi():
         session.clear()
         return
     g.user = kullanici

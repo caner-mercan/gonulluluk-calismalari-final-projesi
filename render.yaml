@@ -13,6 +13,12 @@ services:
         generateValue: true        # Render rastgele üretir; kimseyle paylaşma
       - key: DATABASE_URL
         sync: false                # Neon bağlantı adresini panelde SEN yapıştırırsın
+      - key: UYGULAMA_URL
+        value: https://kandostum.onrender.com   # parola yenileme bağlantıları bu adresle kurulur
+      - key: BREVO_API_KEY
+        sync: false                # parola yenileme e-postaları (docs/DEPLOY.md, 5. adım)
+      - key: EPOSTA_GONDEREN
+        sync: false                # Brevo'da doğrulanmış gönderen adresi
       - key: GUVENILIR_PROXY_SAYISI
         value: "1"                 # Render ters vekil arkasında: gerçek istemci IP'si için
       - key: WEB_CONCURRENCY

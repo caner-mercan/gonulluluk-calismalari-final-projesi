@@ -76,6 +76,24 @@ class KayitForm(FlaskForm):
             raise ValidationError("Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.")
 
 
+class SifirlamaIstekForm(FlaskForm):
+    eposta = StringField(
+        "E-posta", filters=[_eposta],
+        validators=[DataRequired("E-posta gerekli."), Length(max=150), Regexp(EPOSTA_RE, message="Geçerli bir e-posta adresi gir.")],
+    )
+
+
+class YeniParolaForm(FlaskForm):
+    sifre = PasswordField(
+        "Yeni parola",
+        validators=[DataRequired("Parola gerekli."), Length(8, 128, "Parola 8–128 karakter olmalı."), parola_kurali],
+    )
+    sifre_tekrar = PasswordField(
+        "Yeni parola (tekrar)",
+        validators=[DataRequired("Parolayı tekrar gir."), EqualTo("sifre", "Parolalar eşleşmiyor.")],
+    )
+
+
 class GirisForm(FlaskForm):
     eposta = StringField("E-posta", filters=[_eposta], validators=[DataRequired("E-posta gerekli.")])
     sifre = PasswordField("Parola", validators=[DataRequired("Parola gerekli.")])

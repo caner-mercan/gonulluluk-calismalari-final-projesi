@@ -135,6 +135,7 @@ HERKES = {A: 200, G: 200, S: 200, D: 200, Y: 200}
 GIRISLI = {A: 302, G: 200, S: 200, D: 200, Y: 200}
 GET_MATRISI = [
     ("/", HERKES), ("/kvkk", HERKES), ("/saglik", HERKES), ("/giris", {A: 200, G: 302, S: 302, D: 302, Y: 302}),
+    ("/parolami-unuttum", HERKES),
     ("/kayit", {A: 200, G: 302, S: 302, D: 302, Y: 302}),
     ("/ilanlar", GIRISLI), ("/ilan/yeni", GIRISLI),
     ("/ilanlarim", GIRISLI), ("/hesap/parola", GIRISLI),

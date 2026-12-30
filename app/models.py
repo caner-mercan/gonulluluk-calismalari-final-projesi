@@ -1,4 +1,6 @@
 """5 tablo: kandostum_schema.sql ile birebir. SQLite ve PostgreSQL'de aynı şemayı üretir."""
+import hashlib
+
 import sqlalchemy as sa
 from sqlalchemy import event
 
@@ -57,6 +59,10 @@ class Kullanici(db.Model):
 
     def check_password(self, parola):
         return verify_password(self.sifre_hash, parola)
+
+    def parola_izi(self):
+        """Parola değişince değişen kısa iz: eski oturumları ve sıfırlama bağlantılarını geçersiz kılar."""
+        return hashlib.sha256(self.sifre_hash.encode("utf-8")).hexdigest()[:16]
 
     @property
     def yonetici_mi(self):

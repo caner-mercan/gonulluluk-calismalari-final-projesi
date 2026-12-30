@@ -34,6 +34,17 @@ def _pencere():
     return utcnow() - timedelta(minutes=current_app.config["GIRIS_PENCERE_DK"])
 
 
+def sifirlama_izni(eposta):
+    """Parola yenileme isteğini sayar; pencere içinde e-posta başına 3, IP başına 10 isteğe izin verir."""
+    e, ip, pb = "s" + _eposta_anahtari(eposta), "s" + _ip_anahtari(), _pencere()
+    izin = _say(e, pb) < 3 and _say(ip, pb) < 10
+    if izin:
+        simdi = utcnow()
+        db.session.add_all([GirisDenemesi(anahtar=e, zaman=simdi), GirisDenemesi(anahtar=ip, zaman=simdi)])
+        db.session.commit()
+    return izin
+
+
 def engelli_mi(eposta):
     """Sınır aşıldıysa True. E-posta kayıtlı olmasa da aynı davranır (hesap varlığı sızmaz)."""
     pb = _pencere()

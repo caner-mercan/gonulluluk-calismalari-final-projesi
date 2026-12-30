@@ -43,7 +43,16 @@ Repo → **Settings → Secrets and variables → Actions**:
 Sonra **Actions → sure-sonu-gorevi → Run workflow** ile bir kez elle çalıştır; "… ilan süresi doldu olarak işaretlendi." yazmalı.
 Bu görev çalışmasa bile süresi dolan ilanlar listelerde görünmez; görev yalnızca durumu "suresi_doldu" yapar.
 
-### 5. Yedek
+### 5. Parola yenileme e-postası (Brevo)
+Render ücretsiz planı SMTP'yi engellediği için e-posta Brevo'nun web API'siyle gönderilir (ücretsiz plan: günde 300 e-posta).
+1. https://www.brevo.com adresinde ücretsiz hesap aç. **Settings → Senders, Domains, IPs → Senders** bölümünden gönderen adresini ekle ve gelen kodla doğrula.
+2. Hesap ayarlarındaki API anahtarları bölümünden yeni anahtar oluştur. Bu bir **gizli bilgidir**; sohbete veya GitHub'a yazma.
+3. Render → kandostum → **Environment**: `BREVO_API_KEY`, `EPOSTA_GONDEREN` (doğruladığın adres), `UYGULAMA_URL` = `https://kandostum.onrender.com`. Kaydet.
+4. Girişte **Parolamı unuttum** ile kendi hesabında dene; gelmezse spam klasörüne, sonra Render **Logs** bölümüne bak.
+
+Gmail gibi ücretsiz bir adres kullanılırsa Brevo gönderen adresini kendi adresiyle değiştirir ve e-posta spam'e düşebilir.
+
+### 6. Yedek
 ```bash
 export DATABASE_URL='<Neon adresi>'            # PowerShell: $env:DATABASE_URL='...'
 python scripts/yedek.py al                      # yedekler/ klasörüne yazar
@@ -52,7 +61,7 @@ python scripts/yedek.py yukle yedekler/<dosya>
 ```
 Bilgisayarda PostgreSQL istemci araçları (sunucuyla aynı veya daha yeni sürüm) kurulu olmalı. Yedek kişisel veri içerir; paylaşma.
 
-### 6. Canlı kontrol listesi
+### 7. Canlı kontrol listesi
 - [ ] `/saglik` 200 · [ ] kayıt → giriş → çıkış · [ ] yönetici girişi
 - [ ] Talep sahibi ilan açar → yönetici onaylar → eşleşen gönüllüde bildirim görünür
 - [ ] Telefonda (Chrome/Safari) açılıyor, adres çubuğunda kilit simgesi var
@@ -69,4 +78,5 @@ Bilgisayarda PostgreSQL istemci araçları (sunucuyla aynı veya daha yeni sür�
 | Açılışta `Yayın yapılandırması eksik` | `SECRET_KEY` veya `DATABASE_URL` Render'da tanımlı değil |
 | Veritabanı hatası ilk istekte | Neon uyanıyor; yenile (uygulama `pool_pre_ping` kullanır) |
 | Herkes "çok fazla deneme" alıyor | `GUVENILIR_PROXY_SAYISI` 1 olmalı (render.yaml'da ayarlı) |
-| E-posta gitmiyor | Beklenen: `EPOSTA_BILDIRIM` kapalı; ayrıca Render ücretsiz planı giden SMTP portlarını (25/465/587) engeller |
+| Parola yenileme e-postası gitmiyor | 5. adımdaki üç ayarı ve Brevo'daki gönderen doğrulamasını kontrol et |
+| İlan bildirim e-postası gitmiyor | Beklenen: `EPOSTA_BILDIRIM` kapalı |

@@ -4,8 +4,8 @@ from sqlalchemy.exc import IntegrityError
 from ..extensions import db
 from ..models import Kullanici, utcnow
 from ..security import hash_password, verify_password
-from . import bp, sinir
-from .forms import GirisForm, KayitForm
+from . import bp, sifirlama, sinir
+from .forms import GirisForm, KayitForm, SifirlamaIstekForm, YeniParolaForm
 from .utils import guvenli_hedef, login_required
 
 # Kullanıcı bulunamadığında da hash doğrulaması yapılır; yanıt süresi hesabın varlığını belli etmesin.
@@ -66,6 +66,7 @@ def giris():
             sinir.basarili(form.eposta.data)
             session.clear()  # oturum sabitleme (session fixation) saldırısına karşı yeni oturum
             session["user_id"] = kullanici.kullanici_id
+            session["parola_izi"] = kullanici.parola_izi()
             session.permanent = True  # PERMANENT_SESSION_LIFETIME: hareketsizlik zaman aşımı
             hedef = guvenli_hedef(request.args.get("next"))
             return redirect(hedef or url_for("profil.panel"))
@@ -73,6 +74,38 @@ def giris():
         flash("E-posta veya parola hatalı.", "danger")  # genel mesaj: hangisinin yanlış olduğu söylenmez
         return render_template("auth/giris.html", form=form), 401
     return render_template("auth/giris.html", form=form), (400 if form.errors else 200)
+
+
+@bp.route("/parolami-unuttum", methods=["GET", "POST"])
+def parolami_unuttum():
+    form = SifirlamaIstekForm()
+    acik = sifirlama.acik_mi()
+    if acik and form.validate_on_submit():
+        if sinir.sifirlama_izni(form.eposta.data):
+            kullanici = db.session.query(Kullanici).filter_by(eposta=form.eposta.data).first()
+            if kullanici and kullanici.aktif_mi:
+                sifirlama.baglanti_gonder(kullanici)
+        # Hesap olsa da olmasa da, sınır aşılsa da aynı yanıt: hangi e-postanın kayıtlı olduğu öğrenilemez
+        flash("Bu e-posta ile bir hesap varsa yenileme bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", "info")
+        return redirect(url_for("auth.giris"))
+    return render_template("auth/parolami_unuttum.html", form=form, acik=acik), (400 if form.errors else 200)
+
+
+@bp.route("/parola-sifirla/<belirtec>", methods=["GET", "POST"])
+def parola_sifirla(belirtec):
+    kullanici = sifirlama.belirtec_coz(belirtec)
+    if kullanici is None:
+        flash("Bağlantı geçersiz, kullanılmış veya süresi dolmuş. Yeni bir bağlantı iste.", "warning")
+        return redirect(url_for("auth.parolami_unuttum"))
+    form = YeniParolaForm()
+    if form.validate_on_submit():
+        kullanici.set_password(form.sifre.data)
+        db.session.commit()
+        sinir.basarili(kullanici.eposta)
+        session.clear()
+        flash("Parolan yenilendi. Yeni parolanla giriş yapabilirsin.", "success")
+        return redirect(url_for("auth.giris"))
+    return render_template("auth/parola_sifirla.html", form=form), (400 if form.errors else 200)
 
 
 @bp.post("/cikis")
