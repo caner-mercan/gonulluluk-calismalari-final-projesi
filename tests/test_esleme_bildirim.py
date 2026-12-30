@@ -294,8 +294,9 @@ def test_eposta_varsayilan_kapali_hicbir_sey_gonderilmez(app, smtp_sunucu, kulla
 def test_eposta_acikken_gonderilir_ve_telefon_icermez(app, smtp_sunucu, kullanici_olustur, cagri_olustur):
     app.config.update(EPOSTA_BILDIRIM=True, SMTP_HOST="127.0.0.1", SMTP_PORT=smtp_sunucu.server_address[1],
                       SMTP_TLS=False, UYGULAMA_URL="https://kandostum.example")
-    g = kullanici_olustur(eposta="gonullu@ornek.test")
-    kullanici_olustur(kan_grubu="0-")  # eşleşmeyen: e-posta almaz
+    g = kullanici_olustur(eposta="gonullu@ornek.test", eposta_izni=True)
+    kullanici_olustur()  # eşleşir ama e-posta izni yok
+    kullanici_olustur(kan_grubu="0-", eposta_izni=True)  # eşleşmeyen: e-posta almaz
     c = cagri_olustur(durum="incelemede", iletisim=TELEFON)
     onayla(app, c, kullanici_olustur(rol="yonetici"))
     assert len(smtp_sunucu.iletiler) == 1
@@ -305,17 +306,42 @@ def test_eposta_acikken_gonderilir_ve_telefon_icermez(app, smtp_sunucu, kullanic
     assert ham["kime"] == [g.eposta]
     metin = message_from_string(ham["govde"], policy=policy.default).get_content()  # QP kodunu çöz
     assert TELEFON not in ham["govde"] and TELEFON not in metin
+    assert "A+" not in metin
     assert f"https://kandostum.example/ilan/{c.cagri_id}" in metin and "sağlık kuruluşu belirler" in metin
 
 
 def test_eposta_hatasi_onayi_bozmaz(app, kullanici_olustur, cagri_olustur):
     app.config.update(EPOSTA_BILDIRIM=True, SMTP_HOST="127.0.0.1", SMTP_PORT=1, SMTP_TLS=False)  # kapalı port
-    kullanici_olustur()
+    kullanici_olustur(eposta_izni=True)
     c = cagri_olustur(durum="incelemede")
     onayla(app, c, kullanici_olustur(rol="yonetici"))
     db.session.expire_all()
     assert db.session.get(AcilCagri, c.cagri_id).durum == "aktif"
     assert db.session.scalar(select(func.count()).select_from(Bildirim)) == 1
+
+
+def test_yonetici_de_eslesirse_bildirim_alir(app, kullanici_olustur, cagri_olustur):
+    diger = kullanici_olustur(rol="yonetici", bildirim_izni=True)
+    c = cagri_olustur(durum="incelemede")
+    onayla(app, c, kullanici_olustur(rol="yonetici"))
+    assert bildirim_alicilari(c.cagri_id) == {diger.kullanici_id}
+
+
+def test_eposta_izni_profilden_acilip_kapanir(app, kullanici_olustur):
+    k = kullanici_olustur()
+    s = oturum(app, k)
+    veri = dict(ad_soyad="Test Kişi", sehir="Bartın", kan_grubu="A+", bildirim_izni="y")
+    for ek, beklenen in (({"eposta_izni": "y"}, True), ({}, False)):
+        form_gonder(s, "/profil", {**veri, **ek})
+        db.session.expire_all()
+        assert k.eposta_izni is beklenen
+
+
+def test_bekleyen_ilan_uyarisi_yalniz_yoneticide(app, kullanici_olustur, cagri_olustur):
+    cagri_olustur(durum="incelemede")
+    y, g = oturum(app, kullanici_olustur(rol="yonetici")), oturum(app, kullanici_olustur())
+    assert "Onay bekleyen 1 ilan var" in y.get("/ilanlar").get_data(as_text=True)
+    assert "Onay bekleyen" not in g.get("/ilanlar").get_data(as_text=True)
 
 
 # ---------- uçtan uca (B4-05) ----------

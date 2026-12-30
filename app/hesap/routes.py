@@ -118,7 +118,7 @@ def veri_indir():
     veri = {
         "profil": {
             "ad_soyad": k.ad_soyad, "eposta": k.eposta, "telefon": k.telefon, "sehir": k.sehir,
-            "kan_grubu": k.kan_grubu, "rol": k.rol, "bildirim_izni": k.bildirim_izni,
+            "kan_grubu": k.kan_grubu, "rol": k.rol, "bildirim_izni": k.bildirim_izni, "eposta_izni": k.eposta_izni,
             "kvkk_onay_tarihi": k.kvkk_onay_tarihi.isoformat(), "kayit_tarihi": k.kayit_tarihi.isoformat(),
         },
         "bagis_kayitlari": [

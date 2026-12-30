@@ -27,6 +27,7 @@ services:
       DATABASE_URL: postgresql+psycopg2://kandostum:${POSTGRES_PASSWORD}@db:5432/kandostum
       SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-0}
       # Parola yenileme e-postası (isteğe bağlı): .env içinde doldur
+      EPOSTA_BILDIRIM: ${EPOSTA_BILDIRIM:-0}
       BREVO_API_KEY: ${BREVO_API_KEY:-}
       EPOSTA_GONDEREN: ${EPOSTA_GONDEREN:-}
       UYGULAMA_URL: ${UYGULAMA_URL:-http://localhost:8000}

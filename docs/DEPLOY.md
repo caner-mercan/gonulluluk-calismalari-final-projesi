@@ -79,4 +79,4 @@ Bilgisayarda PostgreSQL istemci araçları (sunucuyla aynı veya daha yeni sür�
 | Veritabanı hatası ilk istekte | Neon uyanıyor; yenile (uygulama `pool_pre_ping` kullanır) |
 | Herkes "çok fazla deneme" alıyor | `GUVENILIR_PROXY_SAYISI` 1 olmalı (render.yaml'da ayarlı) |
 | Parola yenileme e-postası gitmiyor | 5. adımdaki üç ayarı ve Brevo'daki gönderen doğrulamasını kontrol et |
-| İlan bildirim e-postası gitmiyor | Beklenen: `EPOSTA_BILDIRIM` kapalı |
+| İlan bildirim e-postası gitmiyor | `EPOSTA_BILDIRIM=1` olmalı; alıcının profilinde hem bildirim hem e-posta izni açık, şehir ve kan grubu ilanla aynı olmalı. Brevo ücretsiz planı günde 300 e-posta gönderir |

@@ -3,6 +3,7 @@
 {% block title %}Aktif Çağrılar{% endblock %}
 {% block content %}
 <h1 class="h3 kd-baslik mb-3">Aktif acil kan çağrıları</h1>
+{% if bekleyen_sayisi %}<div class="alert alert-warning" role="status">Onay bekleyen {{ bekleyen_sayisi }} ilan var; onaylanana kadar bu listede görünmez. <a class="alert-link" href="{{ url_for('admin.ilanlar') }}">İncele ve onayla</a></div>{% endif %}
 <form method="get" class="row g-2 align-items-end mb-3" aria-label="Çağrıları filtrele">
   <div class="col-12 col-sm-5 col-md-4">
     <label class="form-label" for="f-sehir">Şehir</label>

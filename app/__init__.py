@@ -68,14 +68,17 @@ def create_app(env_name=None, overrides=None):
     @app.context_processor
     def _sablon_degiskenleri():
         from .bildirim.servis import okunmamis_say
+        from .ilan.servis import bekleyen_say
         kullanici = g.get("user")
-        okunmamis = 0
+        okunmamis = bekleyen = 0
         if kullanici is not None:
             try:
                 okunmamis = okunmamis_say(kullanici.kullanici_id)
+                if kullanici.yonetici_mi:
+                    bekleyen = bekleyen_say()
             except Exception:  # noqa: BLE001  (hata sayfası bile çizilebilsin)
                 db.session.rollback()
-        return {"current_user": kullanici, "okunmamis_sayisi": okunmamis}
+        return {"current_user": kullanici, "okunmamis_sayisi": okunmamis, "bekleyen_sayisi": bekleyen}
 
     from .sabitler import DURUM_ETIKETLERI, ILAN_ACABILEN_ROLLER
 

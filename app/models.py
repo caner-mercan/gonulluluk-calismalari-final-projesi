@@ -46,6 +46,10 @@ class Kullanici(db.Model):
     kayit_tarihi = db.Column(
         db.DateTime, nullable=False, default=utcnow, server_default=sa.func.now()
     )
+    eposta_izni = db.Column(  # eşleşen ilanlar için ayrıca e-posta (ayrı açık rıza)
+        db.Boolean(create_constraint=True, name="eposta_izni"),
+        nullable=False, default=False, server_default=sa.false(),
+    )
 
     bildirimler = db.relationship(
         "Bildirim", back_populates="kullanici", cascade="all, delete-orphan", passive_deletes=True

@@ -42,6 +42,7 @@ def profil():
         kullanici.sehir = form.sehir.data
         kullanici.kan_grubu = form.kan_grubu.data
         kullanici.bildirim_izni = bool(form.bildirim_izni.data)
+        kullanici.eposta_izni = bool(form.eposta_izni.data)
         db.session.commit()
         flash("Profilin güncellendi.", "success")
         return redirect(url_for("profil.profil"))

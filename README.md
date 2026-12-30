@@ -116,7 +116,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (269 test)
+tests/          pytest (272 test)
 scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği
@@ -137,5 +137,6 @@ iletişim bilgisi yalnızca ilan sahibine, yöneticiye ve eşleşen gönüllüye
 - KVKK aydınlatma metni **taslaktır**; veri sorumlusu bilgisi hukuki danışmanlıkla doldurulmalı.
 - Reverse proxy arkasında IP sınırının doğru çalışması için `GUVENILIR_PROXY_SAYISI=1` (vekil sayısı) ayarla; uygulama doğrudan internete açıksa 0 bırak, yoksa X-Forwarded-For ile sınır atlatılabilir.
 - Ilan sahibinin kendi kapatma işlemleri `yonetici_log`'a yazılmaz (tablo yalnızca yönetici işlemleri içindir); yönetici işlemleri yazılır.
-- E-posta bildirimi (kapalı gelir) eşzamanlı gönderilir; çok sayıda alıcıda arka plan kuyruğuna taşınmalıdır.
+- E-posta bildirimi yalnızca ayrıca izin veren üyelere, arka planda gönderilir; yeniden deneme kuyruğu yoktur. SMS bildirimi yoktur (ücretli hizmet gerektirir).
+- Kayıtta e-posta adresinin sahibi doğrulanmaz.
 - Docker imajı bu ortamda çalıştırılamadı; `docker compose up` senin makinende denenmeli.

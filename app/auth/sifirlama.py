@@ -2,12 +2,10 @@
 
 Belirteç, parola özetinin bir izini taşır; parola değişince iz de değişir ve eski bağlantılar geçersiz kalır.
 """
-import threading
-
 from flask import current_app
 from itsdangerous import BadData, URLSafeTimedSerializer
 
-from ..eposta import gonder, gonderim_hazir
+from ..eposta import arka_planda, gonder, gonderim_hazir
 from ..extensions import db
 from ..models import Kullanici
 
@@ -47,16 +45,6 @@ def baglanti_gonder(kullanici):
         f"Bağlantı {cfg['SIFIRLAMA_DAKIKA']} dakika geçerlidir ve bir kez kullanılabilir.\n"
         "Bu isteği sen yapmadıysan bu e-postayı yok say; parolan değişmez."
     )
-    uygulama, adres = current_app._get_current_object(), kullanici.eposta
-
-    def isle():
-        with uygulama.app_context():
-            try:
-                gonder(adres, "KanDostum: parola yenileme", metin)
-            except Exception as hata:  # noqa: BLE001  (adres ve bağlantı günlüğe yazılmaz)
-                uygulama.logger.error("Parola yenileme e-postası gönderilemedi: %s", type(hata).__name__)
-
-    if uygulama.testing:
-        isle()
-    else:  # arka planda: yanıt süresi hesabın var olup olmadığını belli etmesin
-        threading.Thread(target=isle, daemon=True).start()
+    adres = kullanici.eposta
+    # Arka planda: yanıt süresi hesabın var olup olmadığını belli etmesin
+    arka_planda(lambda: gonder(adres, "KanDostum: parola yenileme", metin))

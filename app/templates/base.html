@@ -33,7 +33,7 @@
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'profil.panel' }}" href="{{ url_for('profil.panel') }}">Panelim</a></li>
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'profil.profil' }}" href="{{ url_for('profil.profil') }}">Profilim</a></li>
           {% if current_user.rol == 'yonetici' %}
-          <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('admin.') }}" href="{{ url_for('admin.panel') }}">Yönetici</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('admin.') }}" href="{{ url_for('admin.panel') }}">Yönetici{% if bekleyen_sayisi %} <span class="badge text-bg-danger" aria-label="{{ bekleyen_sayisi }} onay bekleyen ilan">{{ bekleyen_sayisi }}</span>{% endif %}</a></li>
           {% endif %}
           {% endif %}
         </ul>

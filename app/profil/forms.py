@@ -17,3 +17,4 @@ class ProfilForm(FlaskForm):
     sehir = SelectField("Şehir", choices=IL_SECENEKLERI, validators=[DataRequired("Şehir seç.")])
     kan_grubu = SelectField("Kan grubu", choices=KAN_SECENEKLERI, validators=[DataRequired("Kan grubu seç.")])
     bildirim_izni = BooleanField("Şehrimde ve kan grubumda acil çağrı olursa uygulama içi bildirim almak istiyorum.")
+    eposta_izni = BooleanField("Bu çağrıları e-posta ile de haber ver. (Yukarıdaki bildirim izni de açık olmalı.)")

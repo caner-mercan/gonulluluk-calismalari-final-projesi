@@ -6,6 +6,8 @@
 - Süresi dolmuş ama henüz işaretlenmemiş ilanlar 3 ilan sınırına ve mükerrer denetimine takılmaz.
 - Açıklamaya telefon yazılınca T.C. kimlik uyarısı yerine doğru yönlendirme gösterilir (açıklama herkese açık olduğu için telefon kabul edilmez).
 - Parola değiştirme ekranı ve `flask reset-password` komutu.
+- **E-posta bildirimi:** ayrıca izin veren üyelere, eşleşen ilan onaylanınca e-posta gider (kan grubu ve telefon yazılmaz). Yeni sütun `eposta_izni` (migration `d63e2a9b8f45`).
+- Yönetici hesapları da eşleşen ilanlarda bildirim alır; yönetici menüsünde ve aktif çağrılarda onay bekleyen ilan uyarısı.
 - Parola kutularına göster / gizle (göz) düğmesi.
 - **Parolamı unuttum:** e-postayla 30 dakika geçerli, tek kullanımlık yenileme bağlantısı (Brevo API veya SMTP). Kayıtlı olmayan e-posta belli edilmez; istek sınırı vardır.
 - Parola değişince diğer cihazlardaki oturumlar kapanır (bu sürümde açık oturumlar bir kez yeniden giriş ister).

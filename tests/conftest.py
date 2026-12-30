@@ -53,6 +53,8 @@ def kullanici_olustur(app):
             sehir="Bartın", kan_grubu="A+", rol="gonullu", bildirim_izni=True,
             kvkk_onay_tarihi=utcnow(),
         )
+        if kw.get("rol") == "yonetici":
+            alanlar["bildirim_izni"] = False  # create-admin ile aynı varsayılan
         alanlar.update(kw)
         k = Kullanici(**alanlar)
         k.set_password(PAROLA)

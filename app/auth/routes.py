@@ -33,6 +33,7 @@ def kayit():
             kan_grubu=form.kan_grubu.data,
             rol=form.rol.data,  # yalnızca SelectField seçenekleri: 'yonetici' kayıtla verilemez
             bildirim_izni=bool(form.bildirim_izni.data),
+            eposta_izni=bool(form.eposta_izni.data),
             kvkk_onay_tarihi=utcnow(),
         )
         kullanici.set_password(form.sifre.data)

@@ -8,7 +8,7 @@ from .models import AcilCagri, Bildirim, Kullanici, YoneticiLog, utcnow
 def eslesen_gonullulere_bildir(cagri_id: int) -> int:
     """UC-13: aktif ilan için aynı şehir ve aynı kan grubundaki gönüllülere bildirim üretir.
 
-    Kurallar: bildirim_izni açık, hesap aktif, rol gonullu/talep_sahibi, ilan sahibi hariç.
+    Kurallar: bildirim_izni açık, hesap aktif, her rol (yönetici dahil), ilan sahibi hariç.
     Daha önce bildirim gönderilmiş kullanıcıya tekrar göndermez (idempotent).
     Kan grubu tam eşleşir; 'evrensel verici' mantığı yoktur, uygunluğu sağlık kuruluşu belirler.
     Dönüş: yeni oluşturulan bildirim sayısı. Çağıran commit eder.
@@ -23,7 +23,6 @@ def eslesen_gonullulere_bildir(cagri_id: int) -> int:
         Kullanici.kan_grubu == cagri.kan_grubu,
         Kullanici.bildirim_izni.is_(True),
         Kullanici.aktif_mi.is_(True),
-        Kullanici.rol.in_(("gonullu", "talep_sahibi")),
         Kullanici.kullanici_id.not_in(zaten),
     )
     if cagri.olusturan_id is not None:

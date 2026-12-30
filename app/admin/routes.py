@@ -50,8 +50,8 @@ def onayla(cagri_id):
     except servis.IlanHatasi as e:
         flash(str(e), "warning")
     else:
-        bildirim_eposta_gonder(cagri, alicilar)  # ayar kapalıysa hiçbir şey yapmaz
-        flash(f"İlan onaylandı. {sayi} gönüllüye bildirim gönderildi.", "success")
+        eposta = bildirim_eposta_gonder(cagri, alicilar)  # ayar kapalıysa 0
+        flash(f"İlan onaylandı. {sayi} kişiye site içi bildirim gönderildi" + (f", {eposta} kişiye e-posta yollanıyor." if eposta else "."), "success")
     return redirect(url_for("admin.ilanlar"))
 
 

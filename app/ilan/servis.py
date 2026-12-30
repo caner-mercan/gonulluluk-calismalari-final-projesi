@@ -60,6 +60,14 @@ def aktif_ilanlar(simdi=None):
     return select(AcilCagri).where(AcilCagri.durum == "aktif", AcilCagri.son_gecerlilik > simdi)
 
 
+def bekleyen_say():
+    """Yönetici rozeti: onay bekleyen ve süresi dolmamış ilan sayısı."""
+    return db.session.scalar(
+        select(func.count()).select_from(AcilCagri)
+        .where(AcilCagri.durum == "incelemede", AcilCagri.son_gecerlilik > utcnow())
+    )
+
+
 def _islem(fonksiyon):
     """Başarıda commit, hatada rollback."""
     def sarmal(*args, **kwargs):

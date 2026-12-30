@@ -65,6 +65,7 @@ class KayitForm(FlaskForm):
     kan_grubu = SelectField("Kan grubu", choices=KAN_SECENEKLERI, validators=[DataRequired("Kan grubu seç.")])
     rol = SelectField("Kayıt türü", choices=ROL_SECENEKLERI, validators=[DataRequired("Kayıt türü seç.")])
     bildirim_izni = BooleanField("Şehrimde ve kan grubumda acil çağrı olursa uygulama içi bildirim almak istiyorum.")
+    eposta_izni = BooleanField("Bu çağrıları e-posta ile de haber ver. (Yukarıdaki bildirim izni de açık olmalı.)")
     kvkk_onay = BooleanField(
         "KVKK aydınlatma metnini okudum; kişisel verilerimin belirtilen amaçla işlenmesini kabul ediyorum.",
         validators=[DataRequired("Kayıt için KVKK onayı zorunludur.")],

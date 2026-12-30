@@ -3,7 +3,7 @@
 {% block content %}
 <section class="kd-karsilama mb-4">
   <h1 class="h4 mb-1">Hoş geldin, {{ current_user.ad_soyad }}</h1>
-  <div>Şehir: {{ current_user.sehir }} · Kan grubu: {{ current_user.kan_grubu }} · Bildirimler: {{ 'Açık' if current_user.bildirim_izni else 'Kapalı' }}</div>
+  <div>Şehir: {{ current_user.sehir }} · Kan grubu: {{ current_user.kan_grubu }} · Bildirimler: {{ ('Açık (site + e-posta)' if current_user.eposta_izni else 'Açık (yalnızca site içi)') if current_user.bildirim_izni else 'Kapalı' }}</div>
 </section>
 
 <div class="row g-4">

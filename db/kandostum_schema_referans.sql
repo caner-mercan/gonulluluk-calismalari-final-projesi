@@ -17,7 +17,8 @@ CREATE TABLE kullanicilar (
   bildirim_izni    BOOLEAN      NOT NULL DEFAULT 0 CHECK (bildirim_izni IN (0,1)),
   kvkk_onay_tarihi DATETIME     NOT NULL,
   aktif_mi         BOOLEAN      NOT NULL DEFAULT 1 CHECK (aktif_mi IN (0,1)),
-  kayit_tarihi     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+  kayit_tarihi     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  eposta_izni      BOOLEAN      NOT NULL DEFAULT 0 CHECK (eposta_izni IN (0,1))
 );
 CREATE INDEX idx_kullanici_eslestirme ON kullanicilar (sehir, kan_grubu);
 

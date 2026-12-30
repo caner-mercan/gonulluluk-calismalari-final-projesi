@@ -16,6 +16,7 @@
     {{ alan(form.kan_grubu, yardim='Kan grubu kendi beyanındır; sistem doğrulamaz. Bağışa uygunluğu sağlık kuruluşu belirler.') }}
     {{ alan(form.rol) }}
     {{ alan(form.bildirim_izni) }}
+    {{ alan(form.eposta_izni) }}
     {{ alan(form.kvkk_onay, yardim=None) }}
     <p class="small mt-n2"><a href="{{ url_for('main.kvkk') }}" target="_blank" rel="noopener">KVKK aydınlatma metnini oku</a></p>
     <button class="btn btn-kd w-100" type="submit">Kayıt Ol</button>
