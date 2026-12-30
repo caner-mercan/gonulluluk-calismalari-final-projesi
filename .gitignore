@@ -9,3 +9,6 @@ instance/*.sqlite
 *.log
 .DS_Store
 !instance/.gitkeep
+
+# Veritabanı yedekleri kişisel veri içerir
+yedekler/

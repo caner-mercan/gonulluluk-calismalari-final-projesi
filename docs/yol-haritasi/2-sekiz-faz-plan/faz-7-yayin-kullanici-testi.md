@@ -23,7 +23,7 @@ Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri ü
 - [ ] **B7-01** · Gün 22 · **Soykan** · ~45 dk — Barındırma ve yönetilen PostgreSQL hesabını kendin aç (ör. Render / Railway + Neon / Supabase); ücretsiz katman koşullarını güncel olarak kontrol et
   - **Bitti tanımı:** Hesap hazır, veritabanı adresi elinde
   - Parola, ödeme ve anahtar bilgilerini sohbete yazma
-- [ ] **B7-02** · Gün 22 — Üretim ayarları: gunicorn, ortam değişkenleri listesi, sağlık kontrolü, dağıtım dosyaları, `flask create-admin` komutu, zamanlanmış `expire-calls`, yedek betiği (pg_dump)
+- [x] **B7-02** · Gün 22 — Üretim ayarları: gunicorn, ortam değişkenleri listesi, sağlık kontrolü, dağıtım dosyaları, `flask create-admin` komutu, zamanlanmış `expire-calls`, yedek betiği (pg_dump)
   - **Bitti tanımı:** Dağıtım adımları README'de adım adım
 - [ ] **B7-03** · Gün 22–23 · **Soykan** · ~60 dk — Dağıt: veritabanı adresini ortam değişkenine ekle, `flask db upgrade`, ilk yöneticiyi oluştur
   - **Bitti tanımı:** Uygulama herkese açık adreste açılıyor

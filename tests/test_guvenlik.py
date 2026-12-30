@@ -136,8 +136,8 @@ GIRISLI = {A: 302, G: 200, S: 200, D: 200, Y: 200}
 GET_MATRISI = [
     ("/", HERKES), ("/kvkk", HERKES), ("/saglik", HERKES), ("/giris", {A: 200, G: 302, S: 302, D: 302, Y: 302}),
     ("/kayit", {A: 200, G: 302, S: 302, D: 302, Y: 302}),
-    ("/ilanlar", GIRISLI), ("/ilan/yeni", {A: 302, G: 403, S: 200, D: 200, Y: 403}),
-    ("/ilanlarim", {A: 302, G: 403, S: 200, D: 200, Y: 403}),
+    ("/ilanlar", GIRISLI), ("/ilan/yeni", GIRISLI),
+    ("/ilanlarim", GIRISLI), ("/hesap/parola", GIRISLI),
     ("/ilan/{aktif}", GIRISLI), ("/ilan/{bekleyen}", {A: 302, G: 404, S: 200, D: 404, Y: 200}),
     ("/ilan/999999", {A: 302, G: 404, S: 404, D: 404, Y: 404}),
     ("/bildirimler", GIRISLI), ("/bagis", GIRISLI), ("/panel", GIRISLI), ("/profil", GIRISLI),
@@ -316,7 +316,7 @@ def test_sql_enjeksiyonu_ilan_ve_bagis_formlarinda_veri_olarak_saklanir(app, kul
 
 # ---------- güvenlik: CSRF, başlıklar, çerezler ----------
 CSRF_KORUMALI = [
-    "/giris", "/kayit", "/profil", "/bagis", "/ilan/yeni", "/hesap/sil", "/hesap/sil/onay", "/cikis", "/bildirimler/tumunu-oku",
+    "/giris", "/kayit", "/profil", "/bagis", "/ilan/yeni", "/hesap/sil", "/hesap/parola", "/hesap/sil/onay", "/cikis", "/bildirimler/tumunu-oku",
 ]
 
 

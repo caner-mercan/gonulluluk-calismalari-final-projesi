@@ -80,9 +80,11 @@ def ilan_olustur(kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, 
     """UC-07: ilan her zaman 'incelemede' başlar."""
     if gecerlilik_saat not in GECERLILIK_SAATLERI:
         raise IlanHatasi("Geçerlilik süresi seçeneklerden biri olmalı.")
+    simdi = utcnow()  # süresi dolanlar, süre sonu görevi henüz işaretlememiş olsa da açık sayılmaz
     acik = db.session.scalar(
         select(func.count()).select_from(AcilCagri).where(
-            AcilCagri.olusturan_id == kullanici.kullanici_id, AcilCagri.durum.in_(ACIK)
+            AcilCagri.olusturan_id == kullanici.kullanici_id, AcilCagri.durum.in_(ACIK),
+            AcilCagri.son_gecerlilik > simdi,
         )
     )
     if acik >= MAX_ACIK_ILAN:
@@ -94,6 +96,7 @@ def ilan_olustur(kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, 
         select(func.count()).select_from(AcilCagri).where(
             AcilCagri.olusturan_id == kullanici.kullanici_id,
             AcilCagri.durum.in_(ACIK),
+            AcilCagri.son_gecerlilik > simdi,
             AcilCagri.sehir == sehir,
             AcilCagri.kan_grubu == kan_grubu,
             func.lower(AcilCagri.kurum_adi) == kurum_adi.lower(),
@@ -101,7 +104,6 @@ def ilan_olustur(kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, 
     )
     if mukerrer:
         raise IlanHatasi("Aynı kurum, şehir ve kan grubu için zaten açık bir ilanın var.")
-    simdi = utcnow()
     cagri = AcilCagri(
         olusturan_id=kullanici.kullanici_id, sehir=sehir, kan_grubu=kan_grubu, kurum_adi=kurum_adi,
         iletisim=iletisim.strip(), aciklama=(aciklama or "").strip() or None, durum="incelemede",

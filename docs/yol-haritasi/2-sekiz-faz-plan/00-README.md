@@ -50,7 +50,7 @@ Projeyi geliştirmek için hazırlanmış, **8 fazlı**, 28 günlük plan. Her f
 | 3 | 15–21 | Faz 5, 6 | Tüm işlevler, güvenlik ve performans ölçümleri |
 | 4 | 22–28 | Faz 7, 8 | Canlı ve kalıcı sistem, kullanıcı testi, final rapor ve sunum |
 
-## 5. Senin ve Caner'in işleri
+## 5. Soykan ve Caner'in işleri
 
 | Görev | Kim | Ne zaman | Süre |
 |---|---|---|---|
@@ -66,7 +66,13 @@ Projeyi geliştirmek için hazırlanmış, **8 fazlı**, 28 günlük plan. Her f
 | B7-03 Dağıt: veritabanı adresini ortam değişkenine ekle, `flask db upgrade`,… | Soykan | Gün 22 | 60 dk |
 | B7-04 Kalıcılık kanıtı: uygulamayı yeniden başlat, veriler duruyor mu; yedek… | Soykan | Gün 23 | 45 dk |
 | B7-05 5 kişilik görev tabanlı kullanılabilirlik testi … | Caner | Gün 23 | 2–3 saat |
+| B7-06 Test bulgularına göre düzeltme turu; §16 ölçümleri | Caner | Gün 24 | — |
+| B8-01 Rapor §5, §6, §8, §10, §11 güncelleme | Soykan | Gün 24–25 | — |
+| B8-02 §9 ekran görüntüleri, §12 Gantt, §16 ölçüm sonuçları | Caner | Gün 25 | — |
+| B8-03 §13 maliyet, §14 risk, §15, §17–19, içindekiler | Soykan | Gün 26 | — |
+| B8-04 ~10 slaytlık sunum ve 5 dakikalık demo senaryosu | Caner | Gün 26 | — |
 | B8-05 Caner ile iki tur sunum provası; demo ekran kaydını al | Soykan | Gün 27 | 90 dk |
+| B8-06 Son README, kılavuz, lisans, teslim paketi ve kontrol listesi | Caner | Gün 27 | — |
 | B8-07 GitHub'a son push, v1.0 etiketi, rapor PDF'i ve teslim | Soykan | Gün 28 | 45 dk |
 
 Toplam: Soykan ve Caner'in işleri kısa ve belirli, ama **kullanıcı testi (B7-05)** ve **dağıtım (B7-01…B7-04)** gerçek vakit alır; takvimde buna yer bırak.
@@ -83,6 +89,14 @@ Bu tablo kodu kimin yazdığını değil, fazı kimin kontrol edip sunumda anlat
 | 4 | Eşleştirme ve bildirimler | Caner |
 | 5 | Bağış takibi ve veri hakları | Caner |
 | 6 | Güvenlik, performans ve test | Soykan |
+| 7 | Yayın ve kullanıcı testi | Ortak: yayın Soykan, kullanıcı testi Caner |
+| 8 | Rapor, sunum ve teslim | Ortak: görev dağılımı yukarıdaki tabloda |
+
+### Durum (30.12.2026)
+
+Kod, test veya raporla doğrulanabilen görevler faz dosyalarında işaretlendi. Kişilerin elle yaptığı işler (B1-01, B1-08, B2-02, B2-07, B3-07, B4-06, B5-05, B6-06, B7-01, B7-03…B7-06, B8-*) ve `docker compose` denemesi (B1-07) **bilerek boş bırakıldı**; yapan kişi işaretler. Site yayındadır: https://kandostum.onrender.com
+
+> Raporda ve sunumda yalnızca bu 8 fazlı planın numaraları kullanılır; `1-yedi-faz-plan` ilk taslaktır.
 
 ## 6. Kesinti listesi (zaman yetmezse, bu sırayla)
 

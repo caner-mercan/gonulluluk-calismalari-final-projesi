@@ -69,7 +69,13 @@ axe-core ilk taramada her sayfada renk kontrastı (bağlantı rengi, ikincil met
 Düzeltildi: bağlantı rengi `#0a58ca`, ikincil metin `#55627a`, menü adı `#d3dbe6`, şerit `<aside>`. Yeniden taramada 0 ihlal.
 Ekran görüntüleri: `docs/ekran/`. Not: axe otomatik denetim kuralların bir kısmını yakalar; ekran okuyucuyla elle deneme **yapılmadı**.
 
-## 6. Doğrulanamayanlar
+## 6. Güncelleme (30.12.2026)
+
+İlan açma yetkisi, süresi dolan ilan sınırı, parola değiştirme ve yedek betiği eklendikten sonra: SQLite **259 geçti**, PostgreSQL 16 **258 geçti, 1 atlandı**.
+`scripts/yedek.py` ile PostgreSQL 16'da yedek alındı ve boş veritabanına geri yüklendi (örnek veri; canlı veritabanında henüz denenmedi).
+Yukarıdaki performans ve axe ölçümleri 17.12.2026 sürümüne aittir.
+
+## 7. Doğrulanamayanlar
 
 - Docker imajı ve `docker compose up` (bu ortamda Docker servisi yok).
 - Gerçek kullanıcılarla kullanılabilirlik denemesi (Faz 7).

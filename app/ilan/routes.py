@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 from ..auth.utils import login_required, role_required
 from ..extensions import db
 from ..models import AcilCagri, Bildirim, utcnow
-from ..sabitler import ILLER, KAN_GRUPLARI
+from ..sabitler import ILAN_ACABILEN_ROLLER, ILLER, KAN_GRUPLARI
 from . import bp, servis
 from .forms import IlanForm
 
@@ -45,7 +45,7 @@ def liste():
 
 
 @bp.route("/ilan/yeni", methods=["GET", "POST"])
-@role_required("talep_sahibi")
+@role_required(*ILAN_ACABILEN_ROLLER)
 def yeni():
     form = IlanForm()
     if request.method == "GET":
@@ -66,7 +66,7 @@ def yeni():
 
 
 @bp.get("/ilanlarim")
-@role_required("talep_sahibi")
+@role_required(*ILAN_ACABILEN_ROLLER)
 def ilanlarim():
     """F-12: kullanıcı yalnızca kendi ilanlarını görür."""
     ilanlar = db.session.scalars(

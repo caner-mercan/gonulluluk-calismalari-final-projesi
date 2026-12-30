@@ -12,8 +12,14 @@ SURE_SECENEKLERI = [SelectChoice(str(s), f"{s} saat") for s in GECERLILIK_SAATLE
 
 
 def kisisel_veri_yok(form, alan):
-    """K3: açıklamada T.C. kimlik no (11 ardışık rakam) bulunmamalı."""
-    if re.search(r"(?<!\d)\d{11}(?!\d)", (alan.data or "").replace(" ", "")):
+    """K3: açıklamada telefon veya T.C. kimlik no (11 ardışık rakam) bulunmamalı.
+
+    Açıklamayı giriş yapan herkes görür; telefon yalnızca eşleşenlere gösterilen iletişim alanına yazılmalıdır.
+    """
+    metin = re.sub(r"[\s()\-.]", "", alan.data or "")
+    if re.search(r"(?<!\d)(?:0|\+?90)[2-5]\d{9}(?!\d)|(?<!\d)5\d{9}(?!\d)", metin):
+        raise ValidationError("Telefon numarasını açıklamaya değil, yukarıdaki iletişim telefonu alanına yaz.")
+    if re.search(r"(?<!\d)\d{11}(?!\d)", metin):
         raise ValidationError("Açıklamada T.C. kimlik numarası gibi kişisel veri olmamalı.")
 
 

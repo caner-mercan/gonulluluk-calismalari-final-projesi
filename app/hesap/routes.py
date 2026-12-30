@@ -5,9 +5,10 @@ from flask import Response, abort, current_app, make_response, flash, g, redirec
 from flask_wtf import FlaskForm
 from sqlalchemy import select
 from wtforms import PasswordField, StringField
-from wtforms.validators import DataRequired
+from wtforms.validators import DataRequired, EqualTo, Length
 
 from ..auth import sinir
+from ..auth.forms import parola_kurali
 from ..auth.utils import login_required
 from ..extensions import db
 from ..models import AcilCagri, BagisKaydi, Bildirim
@@ -24,6 +25,45 @@ class OnayForm(FlaskForm):
     onay_metni = StringField("Onay", validators=[DataRequired("Onay için SIL yaz.")])
 
 
+class ParolaDegistirForm(FlaskForm):
+    sifre = PasswordField("Şimdiki parolan", validators=[DataRequired("Şimdiki parolanı gir.")])
+    yeni_sifre = PasswordField(
+        "Yeni parola",
+        validators=[DataRequired("Yeni parola gerekli."), Length(8, 128, "Parola 8–128 karakter olmalı."), parola_kurali],
+    )
+    yeni_tekrar = PasswordField(
+        "Yeni parola (tekrar)",
+        validators=[DataRequired("Yeni parolayı tekrar gir."), EqualTo("yeni_sifre", "Parolalar eşleşmiyor.")],
+    )
+
+
+def _cok_fazla_deneme(sablon, form):
+    flash("Çok fazla başarısız deneme yaptın. Lütfen 15 dakika sonra tekrar dene.", "danger")
+    yanit = make_response(render_template(sablon, form=form), 429)
+    yanit.headers["Retry-After"] = str(current_app.config["GIRIS_PENCERE_DK"] * 60)
+    return yanit
+
+
+@bp.route("/hesap/parola", methods=["GET", "POST"])
+@login_required
+def parola():
+    """Parola değiştirme: şimdiki parola doğrulanır, deneme sınırı girişle ortaktır."""
+    form = ParolaDegistirForm()
+    if form.validate_on_submit():
+        if sinir.engelli_mi(g.user.eposta):
+            return _cok_fazla_deneme("hesap/parola.html", form)
+        if not g.user.check_password(form.sifre.data):
+            sinir.basarisiz_kaydet(g.user.eposta)
+            flash("Şimdiki parolan hatalı.", "danger")
+            return render_template("hesap/parola.html", form=form), 401
+        g.user.set_password(form.yeni_sifre.data)
+        db.session.commit()
+        sinir.basarili(g.user.eposta)
+        flash("Parolan değiştirildi.", "success")
+        return redirect(url_for("profil.profil"))
+    return render_template("hesap/parola.html", form=form), (400 if form.errors else 200)
+
+
 def _sil_onay_metni_dogru(metin):
     return (metin or "").strip().replace("İ", "I").replace("ı", "I").upper() == "SIL"
 
@@ -37,10 +77,7 @@ def sil():
     form = ParolaForm()
     if form.validate_on_submit():
         if sinir.engelli_mi(g.user.eposta):
-            flash("Çok fazla başarısız deneme yaptın. Lütfen 15 dakika sonra tekrar dene.", "danger")
-            yanit = make_response(render_template("hesap/sil.html", form=form), 429)
-            yanit.headers["Retry-After"] = str(current_app.config["GIRIS_PENCERE_DK"] * 60)
-            return yanit
+            return _cok_fazla_deneme("hesap/sil.html", form)
         if g.user.check_password(form.sifre.data):
             session["silme_dogrulandi"] = int(time.time())
             return render_template("hesap/onay.html", form=OnayForm())

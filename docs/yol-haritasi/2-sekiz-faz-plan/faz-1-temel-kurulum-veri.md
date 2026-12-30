@@ -23,19 +23,19 @@ Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri ü
 - [ ] **B1-01** · Gün 1 · **Soykan** · ~20 dk — Ortamı hazırla: Python 3.11+, Git, Docker Desktop, GitHub deposuna yazma erişimi
   - **Bitti tanımı:** `python --version`, `git --version`, `docker --version` çıktıları çalışıyor
   - Depo erişimi sorunu bu sohbette çözülmedi: push'u sen yapacaksın
-- [ ] **B1-02** · Gün 1 — Proje iskeleti: app factory, config (`DATABASE_URL`, `SECRET_KEY`), blueprint klasörleri, `requirements.txt`, `.gitignore`, `.env.example`
+- [x] **B1-02** · Gün 1 — Proje iskeleti: app factory, config (`DATABASE_URL`, `SECRET_KEY`), blueprint klasörleri, `requirements.txt`, `.gitignore`, `.env.example`
   - **Bitti tanımı:** `flask run` ile boş ana sayfa açılıyor; gizli değerler repoda yok
   - Klasörler: `app/` (auth, ilan, admin, profil, bagis), `migrations/`, `tests/`, `docker/`
-- [ ] **B1-03** · Gün 1–2 — 5 SQLAlchemy modeli, `kandostum_schema.sql` ile birebir (CHECK, UNIQUE, indeks, FK silme davranışları)
+- [x] **B1-03** · Gün 1–2 — 5 SQLAlchemy modeli, `kandostum_schema.sql` ile birebir (CHECK, UNIQUE, indeks, FK silme davranışları)
   - **Bitti tanımı:** Modellerden oluşan şema, SQL şemasıyla aynı tablo, sütun ve kısıtlara sahip (otomatik karşılaştırma testi)
-- [ ] **B1-04** · Gün 2 — Flask-Migrate ilk migration ve `flask seed` komutu (hash'li parolalı örnek veri)
+- [x] **B1-04** · Gün 2 — Flask-Migrate ilk migration ve `flask seed` komutu (hash'li parolalı örnek veri)
   - **Bitti tanımı:** Boş veritabanında `flask db upgrade && flask seed` çalışıyor: 1 yönetici, 3 gönüllü, 1 talep sahibi, 2 ilan
   - Seed parolaları yalnızca geliştirme içindir; yayında `create-admin` kullanılır
-- [ ] **B1-05** · Gün 2 — Veritabanından bağımsız sorgular: eşleştirme ve süre sonu SQLAlchemy ile; `yonetici_log` salt-ekleme koruması
+- [x] **B1-05** · Gün 2 — Veritabanından bağımsız sorgular: eşleştirme ve süre sonu SQLAlchemy ile; `yonetici_log` salt-ekleme koruması
   - **Bitti tanımı:** Aynı testler SQLite'ta geçiyor; log güncelle/sil denemesi hata veriyor
   - SQLite'ta trigger, PostgreSQL'de ayrı migration ile trigger; ikisi de testli
   - `INSERT OR IGNORE` yerine her iki veritabanında çalışan yöntem
-- [ ] **B1-06** · Gün 3 — pytest altyapısı (geçici veritabanı fixture'ı), ilk 10 test ve GitHub Actions iş akışı (SQLite + PostgreSQL servisi)
+- [x] **B1-06** · Gün 3 — pytest altyapısı (geçici veritabanı fixture'ı), ilk 10 test ve GitHub Actions iş akışı (SQLite + PostgreSQL servisi)
   - **Bitti tanımı:** Yerelde testler yeşil; iş akışı dosyası hazır
   - Bu ortamda PostgreSQL kurulabiliyorsa yerelde de denenir; kurulamazsa PostgreSQL testi Actions'ta çalışır
 - [ ] **B1-07** · Gün 3 — Dockerfile ve `docker-compose.yml` (uygulama + PostgreSQL + kalıcı volume)

@@ -9,7 +9,7 @@
 <div class="row g-4">
   <div class="col-12 col-lg-7">
     <h2 class="h5 kd-baslik">Sana uygun aktif çağrılar</h2>
-    {% if current_user.rol == 'talep_sahibi' %}<p><a class="btn btn-kd btn-sm" href="{{ url_for('ilan.yeni') }}">Acil kan ilanı ver</a> <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('ilan.ilanlarim') }}">İlanlarım</a></p>{% endif %}
+    {% if current_user.rol in ilan_acabilen_roller %}<p><a class="btn btn-kd btn-sm" href="{{ url_for('ilan.yeni') }}">Acil kan ilanı ver</a> <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('ilan.ilanlarim') }}">İlanlarım</a></p>{% endif %}
     {% if cagrilar %}
       {% for cagri, bildirim in cagrilar %}
       <a class="kd-kart mb-2 d-flex justify-content-between align-items-center gap-2 text-decoration-none text-reset" href="{{ url_for('ilan.detay', cagri_id=cagri.cagri_id) }}">
@@ -27,6 +27,7 @@
     {% endif %}
   </div>
 
+  {% if current_user.rol != 'yonetici' %}
   <div class="col-12 col-lg-5">
     <div class="kd-kart text-center">
       <h2 class="h5 kd-baslik">Bağış takibi</h2>
@@ -40,6 +41,7 @@
       <div class="kd-not text-start">Yalnızca geçen süreyi gösterir; bağışa uygunluğu kan merkezi belirler.</div>
     </div>
   </div>
+  {% endif %}
 </div>
 
 <div class="row g-2 mt-3">

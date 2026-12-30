@@ -77,9 +77,11 @@ def create_app(env_name=None, overrides=None):
                 db.session.rollback()
         return {"current_user": kullanici, "okunmamis_sayisi": okunmamis}
 
-    from .sabitler import DURUM_ETIKETLERI
+    from .sabitler import DURUM_ETIKETLERI, ILAN_ACABILEN_ROLLER
 
     app.jinja_env.globals["durum_etiketleri"] = DURUM_ETIKETLERI  # içe aktarılan makrolar da görebilsin
+
+    app.jinja_env.globals["ilan_acabilen_roller"] = ILAN_ACABILEN_ROLLER
 
     @app.template_filter("kalan")
     def _kalan(bitis):

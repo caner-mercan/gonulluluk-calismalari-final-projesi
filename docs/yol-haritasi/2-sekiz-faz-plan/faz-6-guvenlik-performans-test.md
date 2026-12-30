@@ -20,16 +20,16 @@ Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri ü
 
 ### Hafta 3 (Gün 15–21)
 
-- [ ] **B6-01** · Gün 18 — Yetki matrisi testi: her route × her rol (403 / 302 / 200)
+- [x] **B6-01** · Gün 18 — Yetki matrisi testi: her route × her rol (403 / 302 / 200)
   - **Bitti tanımı:** Tablonun her satırı otomatik testli
-- [ ] **B6-02** · Gün 19 — Güvenlik: SQL enjeksiyon, XSS, CSRF denemeleri; güvenli çerez ve başlıklar; giriş deneme sınırı; `pip-audit`
+- [x] **B6-02** · Gün 19 — Güvenlik: SQL enjeksiyon, XSS, CSRF denemeleri; güvenli çerez ve başlıklar; giriş deneme sınırı; `pip-audit`
   - **Bitti tanımı:** Tüm denemeler başarısız; bilinen kritik bağımlılık açığı yok
-- [ ] **B6-03** · Gün 19 — Performans: 100 kullanıcı + 1.000 kayıtlık veri üretici; ölçüm hem SQLite hem PostgreSQL'de
+- [x] **B6-03** · Gün 19 — Performans: 100 kullanıcı + 1.000 kayıtlık veri üretici; ölçüm hem SQLite hem PostgreSQL'de
   - **Bitti tanımı:** Liste ve filtre sayfaları ortalama < 3 sn; indeks kullanımı sorgu planıyla doğrulandı
   - PostgreSQL ölçümü bu ortamda yapılamazsa Actions veya senin Docker ortamında çalıştırılacak betik hazırlanır
-- [ ] **B6-04** · Gün 20 — Otomatik erişilebilirlik denetimi ve ekran görüntüleri (Playwright)
+- [x] **B6-04** · Gün 20 — Otomatik erişilebilirlik denetimi ve ekran görüntüleri (Playwright)
   - **Bitti tanımı:** Denetim raporu; kritik ihlal sıfır
-- [ ] **B6-05** · Gün 20 — Hata düzeltme turu ve test kapsama raporu
+- [x] **B6-05** · Gün 20 — Hata düzeltme turu ve test kapsama raporu
   - **Bitti tanımı:** Kritik ve yüksek öncelikli hata kalmadı
 - [ ] **B6-06** · Gün 21 · **Soykan** · ~30 dk — Test raporunu oku; açık risk var mı karar ver
   - **Bitti tanımı:** **Gate 6:** güvenlik ve performans ölçütleri karşılandı

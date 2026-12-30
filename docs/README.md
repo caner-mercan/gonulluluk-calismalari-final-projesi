@@ -10,4 +10,5 @@
 | `axe_sonuc.json` | Erişilebilirlik taraması ham çıktısı (boş liste = ihlal yok). |
 
 Faz 1–6 uygulaması depo kökündeki `app/`, `tests/`, `migrations/` içindedir.
-Faz 7 (canlıya alma, kullanıcı testi) ve Faz 8 (rapor) henüz yapılmadı.
+Faz 7: site yayında (https://kandostum.onrender.com); süre sonu görevinin açılması, kalıcılık kanıtı ve kullanıcı testi tamamlanmayı bekliyor.
+Faz 8 (rapor, sunum, teslim) sürüyor.

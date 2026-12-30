@@ -1,6 +1,9 @@
 # KanDostum
 
 Yerel acil kan bağışı duyuru ve hatırlatma ağı (Bartın Üniversitesi, Gönüllülük Çalışmaları dersi projesi).
+**Canlı site:** https://kandostum.onrender.com (ücretsiz sunucu; uyuyorsa ilk açılış ~1 dk sürebilir)
+**Proje ekibi:** Soykan Gülelçin, Caner Mercan
+
 Flask + SQLAlchemy + Bootstrap 5. Veritabanı **her ortamda çalışır**: geliştirmede SQLite, yayında PostgreSQL;
 hangisinin kullanılacağını `DATABASE_URL` belirler, kod ve migration'lar aynıdır.
 
@@ -33,12 +36,23 @@ pip install -r requirements-dev.txt
 cp .env.example .env               # Windows: copy .env.example .env
 export FLASK_APP=wsgi.py           # Windows PowerShell: $env:FLASK_APP = "wsgi.py"
 flask db upgrade                   # tabloları oluşturur (instance/kandostum.db)
-flask seed                         # örnek veri: 1 yönetici, 3 gönüllü, 1 talep sahibi, 2 ilan
+flask seed                         # örnek veri: 1 yönetici, 3 gönüllü, 1 talep sahibi, 5 ilan
 flask run                          # http://127.0.0.1:5000
 ```
 
 Örnek hesaplar (yalnızca geliştirme, parola hepsi `Deneme1234`):
 `yonetici@kandostum.test`, `ahmet@kandostum.test` (Bartın, A+), `ayse@kandostum.test`, `mehmet@kandostum.test`, `elif@kandostum.test` (talep sahibi).
+
+### Kim ne yapabilir?
+
+| İşlem | Gönüllü | Hasta yakını | Yönetici |
+|---|---|---|---|
+| Aktif çağrıları ve bildirimleri görme | ✓ | ✓ | ✓ |
+| İlan açma, kendi ilanını kapatma | ✓ | ✓ | ✓ |
+| Bağış kaydı tutma | ✓ | ✓ | — |
+| İlan onaylama / reddetme, işlem günlüğü | — | — | ✓ |
+
+Her ilan **yönetici onayından sonra** yayınlanır. İlan açabilen hesap türleri `app/sabitler.py` içindeki `ILAN_ACABILEN_ROLLER` ile belirlenir.
 
 ## 2. Docker Compose (uygulama + PostgreSQL + kalıcı birim)
 
@@ -77,6 +91,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `test_ilan.py` | ilan akışı, durum makinesi, moderasyon, süre sonu, yönetici günlüğü |
 | `test_esleme_bildirim.py` | eşleştirme, aktif çağrı listesi, bildirimler, iletişim gizliliği, e-posta |
 | `test_bagis_hesap.py` | bağış kaydı ve sayaç, hesap/veri silme, veri indirme |
+| `test_parola.py` | parola değiştirme, deneme sınırı, `reset-password` komutu |
 | `test_guvenlik.py` | giriş deneme sınırı, rol × sayfa yetki matrisi, XSS, SQL enjeksiyonu, CSRF, başlıklar |
 
 Ölçüm betikleri: `scripts/performans.py` (sayfa süreleri) ve `scripts/erisilebilirlik.py` (axe-core). Sonuçlar: `docs/TEST_RAPORU.md`.
@@ -90,7 +105,9 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `flask seed` | Örnek veri: 5 kullanıcı, 5 ilan (yalnızca boş veritabanı, yayında kapalı) |
 | `flask yuk-verisi` | Performans testi için 100 kullanıcı / ~1000 kayıt (yayında kapalı) |
 | `flask create-admin` | Yönetici hesabı oluşturur |
-| `flask expire-calls` | Süresi dolan aktif ve incelemedeki ilanları kapatır — **Faz 7'de zamanlanmalı (ör. dakikada bir cron)** |
+| `flask reset-password` | Parolasını unutan kullanıcıya yeni parola belirler (önce hesap sahibi olduğunu doğrula) |
+| `python scripts/yedek.py al` / `yukle <dosya>` | PostgreSQL yedeği alır / boş bir veritabanına geri yükler |
+| `flask expire-calls` | Süresi dolan aktif ve incelemedeki ilanları kapatır — GitHub Actions ile 15 dakikada bir; önce `docs/DEPLOY.md` 4. adımdaki ayar yapılmalı |
 
 ## 6. Klasörler
 
@@ -98,8 +115,8 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (248 test)
-scripts/        performans.py, erisilebilirlik.py
+tests/          pytest (259 test)
+scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği
 ```
@@ -113,6 +130,8 @@ iletişim bilgisi yalnızca ilan sahibine, yöneticiye ve eşleşen gönüllüye
 
 ## 8. Bilinen sınırlar
 
+- E-postayla "şifremi unuttum" yoktur (ücretsiz sunucu SMTP'yi engeller); parola profilden değiştirilir, unutulursa yönetici `flask reset-password` çalıştırır.
+- Yönetici kendi açtığı ilanı da onaylayabilir; bu işlem günlüğe yazılır.
 - KVKK aydınlatma metni **taslaktır**; veri sorumlusu bilgisi hukuki danışmanlıkla doldurulmalı.
 - Reverse proxy arkasında IP sınırının doğru çalışması için `GUVENILIR_PROXY_SAYISI=1` (vekil sayısı) ayarla; uygulama doğrudan internete açıksa 0 bırak, yoksa X-Forwarded-For ile sınır atlatılabilir.
 - Ilan sahibinin kendi kapatma işlemleri `yonetici_log`'a yazılmaz (tablo yalnızca yönetici işlemleri içindir); yönetici işlemleri yazılır.

@@ -20,15 +20,15 @@ Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri ü
 
 ### Hafta 2 (Gün 8–14)
 
-- [ ] **B4-01** · Gün 11–12 — Eşleştirme motoru (UC-13): aynı şehir + aynı kan grubu + izinli + aktif; ilanı açana gönderilmez; UC-08'e bağla
+- [x] **B4-01** · Gün 11–12 — Eşleştirme motoru (UC-13): aynı şehir + aynı kan grubu + izinli + aktif; ilanı açana gönderilmez; UC-08'e bağla
   - **Bitti tanımı:** Eşleşen her profile tam 1 bildirim; eşleşmeyene hiç; aynı ilan iki kez onaylansa da çift bildirim yok
-- [ ] **B4-02** · Gün 12 — Aktif çağrılar sayfası (UC-04): şehir / kan grubu filtresi, kalan süre rozeti
+- [x] **B4-02** · Gün 12 — Aktif çağrılar sayfası (UC-04): şehir / kan grubu filtresi, kalan süre rozeti
   - **Bitti tanımı:** Yalnızca aktif ve süresi dolmamış ilanlar
-- [ ] **B4-03** · Gün 13 — Bildirim listesi, detay, okundu işareti, rozet (UC-06); iletişim bilgisi yalnızca eşleşen kullanıcıya
+- [x] **B4-03** · Gün 13 — Bildirim listesi, detay, okundu işareti, rozet (UC-06); iletişim bilgisi yalnızca eşleşen kullanıcıya
   - **Bitti tanımı:** Süresi dolmuş ilanda iletişim bilgisi gösterilmiyor
-- [ ] **B4-04** · Gün 13 — İsteğe bağlı (Could): e-posta bildirimi (SMTP), varsayılan kapalı, ortam değişkeniyle açılır
+- [x] **B4-04** · Gün 13 — İsteğe bağlı (Could): e-posta bildirimi (SMTP), varsayılan kapalı, ortam değişkeniyle açılır
   - **Bitti tanımı:** Kapalıyken hiçbir e-posta gitmiyor; açıkken test sunucusunda deneniyor
-- [ ] **B4-05** · Gün 14 — Uçtan uca test: ilan → onay → eşleşme → bildirim
+- [x] **B4-05** · Gün 14 — Uçtan uca test: ilan → onay → eşleşme → bildirim
   - **Bitti tanımı:** Senaryo otomatik testle iki veritabanında geçiyor
 - [ ] **B4-06** · Gün 14 · **Soykan** · ~45 dk — Caner ile demo: iki gönüllü (biri eşleşen, biri eşleşmeyen), bir talep sahibi, bir yönetici
   - **Bitti tanımı:** **Gate 4 / Hafta 2 demosu:** çekirdek akış çalışıyor

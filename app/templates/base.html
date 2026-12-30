@@ -10,7 +10,7 @@
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <nav class="navbar navbar-expand-md kd-nav" aria-label="Ana gezinme">
+  <nav class="navbar navbar-expand-xl kd-nav" aria-label="Ana gezinme">
     <div class="container">
       <a class="navbar-brand" href="{{ url_for('main.index') }}">Kan<span>Dostum</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -18,12 +18,12 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0">
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'main.index' }}" href="{{ url_for('main.index') }}">Ana Sayfa</a></li>
           {% if current_user %}
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint in ('ilan.liste',) }}" href="{{ url_for('ilan.liste') }}">Aktif Çağrılar</a></li>
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'bildirim.liste' }}" href="{{ url_for('bildirim.liste') }}">Bildirimler{% if okunmamis_sayisi %} <span class="badge text-bg-danger" aria-label="{{ okunmamis_sayisi }} okunmamış">{{ okunmamis_sayisi }}</span>{% endif %}</a></li>
-          {% if current_user.rol == 'talep_sahibi' %}
+          {% if current_user.rol in ilan_acabilen_roller %}
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'ilan.yeni' }}" href="{{ url_for('ilan.yeni') }}">İlan Ver</a></li>
           <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'ilan.ilanlarim' }}" href="{{ url_for('ilan.ilanlarim') }}">İlanlarım</a></li>
           {% endif %}
@@ -39,7 +39,7 @@
         </ul>
         <div class="d-flex align-items-center gap-2">
           {% if current_user %}
-          <span class="text-white-50 small d-none d-lg-inline">{{ current_user.ad_soyad }}</span>
+          <span class="text-white-50 small d-none d-xl-inline">{{ current_user.ad_soyad }}</span>
           <form method="post" action="{{ url_for('auth.cikis') }}" class="m-0">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class="btn btn-kd btn-sm" type="submit">Çıkış</button>

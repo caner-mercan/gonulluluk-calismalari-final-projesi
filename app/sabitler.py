@@ -1,5 +1,7 @@
 KAN_GRUPLARI = ("A+", "A-", "B+", "B-", "AB+", "AB-", "0+", "0-")
 ROLLER = ("gonullu", "talep_sahibi", "yonetici")
+# İlan açabilen hesap türleri. Kısıtlamak için bu satırı değiştirmek yeterlidir (menü, panel ve yetki buradan okur).
+ILAN_ACABILEN_ROLLER = ("gonullu", "talep_sahibi", "yonetici")
 KAYIT_ROLLERI = (
     ("gonullu", "Gönüllü: bağış yapmak istiyorum"),
     ("talep_sahibi", "Hasta yakını: ilan açmak istiyorum"),

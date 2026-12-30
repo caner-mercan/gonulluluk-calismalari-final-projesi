@@ -43,7 +43,16 @@ Repo → **Settings → Secrets and variables → Actions**:
 Sonra **Actions → sure-sonu-gorevi → Run workflow** ile bir kez elle çalıştır; "… ilan süresi doldu olarak işaretlendi." yazmalı.
 Bu görev çalışmasa bile süresi dolan ilanlar listelerde görünmez; görev yalnızca durumu "suresi_doldu" yapar.
 
-### 5. Canlı kontrol listesi
+### 5. Yedek
+```bash
+export DATABASE_URL='<Neon adresi>'            # PowerShell: $env:DATABASE_URL='...'
+python scripts/yedek.py al                      # yedekler/ klasörüne yazar
+export HEDEF_DATABASE_URL='<BOŞ bir veritabanı>' # canlı adresi yazma
+python scripts/yedek.py yukle yedekler/<dosya>
+```
+Bilgisayarda PostgreSQL istemci araçları (sunucuyla aynı veya daha yeni sürüm) kurulu olmalı. Yedek kişisel veri içerir; paylaşma.
+
+### 6. Canlı kontrol listesi
 - [ ] `/saglik` 200 · [ ] kayıt → giriş → çıkış · [ ] yönetici girişi
 - [ ] Talep sahibi ilan açar → yönetici onaylar → eşleşen gönüllüde bildirim görünür
 - [ ] Telefonda (Chrome/Safari) açılıyor, adres çubuğunda kilit simgesi var

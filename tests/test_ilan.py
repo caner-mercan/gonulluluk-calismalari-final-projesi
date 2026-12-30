@@ -93,13 +93,32 @@ def test_gecersiz_ilan_reddedilir(app, kullanici_olustur, degisiklik):
     assert db.session.scalar(select(func.count()).select_from(AcilCagri)) == 0
 
 
-def test_yalniz_talep_sahibi_ilan_acabilir(app, kullanici_olustur):
+def test_giris_yapan_herkes_ilan_acabilir(app, kullanici_olustur):
     assert app.test_client().get("/ilan/yeni").status_code == 302
-    for rol in ("gonullu", "yonetici"):
+    for rol in ("gonullu", "talep_sahibi", "yonetici"):
         c = oturum(app, kullanici_olustur(rol=rol))
-        assert c.get("/ilan/yeni").status_code == 403
-        assert ilan_gonder(c).status_code == 403
-    assert db.session.scalar(select(func.count()).select_from(AcilCagri)) == 0
+        assert "İlan Ver" in c.get("/panel").get_data(as_text=True)
+        assert ilan_gonder(c).status_code == 302
+    # kim açarsa açsın onaysız yayınlanmaz
+    assert set(db.session.scalars(select(AcilCagri.durum))) == {"incelemede"}
+
+
+def test_suresi_dolan_ilanlar_yeni_ilani_engellemez(app, kullanici_olustur, cagri_olustur):
+    """Süre sonu görevi çalışmasa bile süresi dolanlar ne sınıra ne mükerrer denetimine takılır."""
+    k = kullanici_olustur()
+    simdi = utcnow()
+    for durum in ("aktif", "aktif", "incelemede"):
+        cagri_olustur(olusturan_id=k.kullanici_id, durum=durum,
+                      olusturma_tarihi=simdi - timedelta(days=3), son_gecerlilik=simdi - timedelta(days=2))
+    assert ilan_gonder(oturum(app, k)).status_code == 302
+
+
+@pytest.mark.parametrize("numara", ["0555 111 22 33", "+90 (555) 111-22-33", "0378 000 00 00", "5551112233"])
+def test_aciklamaya_telefon_yazilinca_dogru_mesaj(app, kullanici_olustur, numara):
+    r = ilan_gonder(oturum(app, kullanici_olustur()), aciklama=f"Ulaşmak için {numara}")
+    html = r.get_data(as_text=True)
+    assert r.status_code == 400 and "iletişim telefonu alanına yaz" in html
+    assert "kimlik numarası gibi" not in html
 
 
 def test_acik_ilan_siniri_ve_mukerrer_engeli(app, kullanici_olustur):
@@ -202,9 +221,10 @@ def test_kullanici_yalniz_kendi_ilanlarini_gorur(app, kullanici_olustur, cagri_o
     assert "A nın Hastanesi" in html and "B nin Hastanesi" not in html
 
 
-def test_gonullu_ve_yonetici_ilanlarim_goremez(app, kullanici_olustur):
+def test_ilanlarim_her_rolde_acilir_girissiz_acilmaz(app, kullanici_olustur):
+    assert app.test_client().get("/ilanlarim").status_code == 302
     for rol in ("gonullu", "yonetici"):
-        assert oturum(app, kullanici_olustur(rol=rol)).get("/ilanlarim").status_code == 403
+        assert oturum(app, kullanici_olustur(rol=rol)).get("/ilanlarim").status_code == 200
 
 
 def test_sahibi_ilani_karsilandi_ve_iptal_yapar(app, kullanici_olustur, cagri_olustur):

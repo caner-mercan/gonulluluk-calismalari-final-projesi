@@ -20,17 +20,17 @@ Sorumlu: **Soykan** ve **Caner** gerçek dünyada yapılması gereken işleri ü
 
 ### Hafta 3 (Gün 15–21)
 
-- [ ] **B5-01** · Gün 15 — Bağış kaydı (UC-05) ve gün sayacı; bilgi notu
+- [x] **B5-01** · Gün 15 — Bağış kaydı (UC-05) ve gün sayacı; bilgi notu
   - **Bitti tanımı:** Gelecek tarih reddi; yalnızca kendi kaydını görme / silme; sayaç doğru
-- [ ] **B5-02** · Gün 15–16 — Bağış geçmişi ekranı ve dairesel sayaç; tüm ekranları mockup ile hizala
+- [x] **B5-02** · Gün 15–16 — Bağış geçmişi ekranı ve dairesel sayaç; tüm ekranları mockup ile hizala
   - **Bitti tanımı:** Sayaç yalnızca geçen süreyi gösteriyor; tıbbi uygunluk ifadesi yok
-- [ ] **B5-03** · Gün 16 — Hesap ve veri silme (UC-11): parola ile yeniden doğrulama, iki aşamalı onay
+- [x] **B5-03** · Gün 16 — Hesap ve veri silme (UC-11): parola ile yeniden doğrulama, iki aşamalı onay
   - **Bitti tanımı:** Gönüllü verisi siliniyor; talep sahibinin ilanı anonim kalıyor; iki veritabanında testli
-- [ ] **B5-04** · Gün 17 — Erişilebilirlik ve mobil düzeltmeleri: etiketler, kontrast, klavye, 360 px, boş durumlar
+- [x] **B5-04** · Gün 17 — Erişilebilirlik ve mobil düzeltmeleri: etiketler, kontrast, klavye, 360 px, boş durumlar
   - **Bitti tanımı:** Eksik etiket ve düşük kontrast sıfır
 - [ ] **B5-05** · Gün 17 · **Caner** · ~60 dk — Arayüz ve Türkçe metin gözden geçirmesi (yazım, ton, tıbbi uyarı metinleri)
   - **Bitti tanımı:** Düzeltme listesi hazır
-- [ ] **B5-06** · Gün 18 — Demo veritabanı (gerçekçi örnek veri), README ve kurulum kılavuzu taslağı
+- [x] **B5-06** · Gün 18 — Demo veritabanı (gerçekçi örnek veri), README ve kurulum kılavuzu taslağı
   - **Bitti tanımı:** Temiz bilgisayarda kılavuzla kurulum deneniyor
 
 ## Bu fazın çıktısı

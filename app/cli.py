@@ -1,4 +1,4 @@
-"""Komut satırı: flask seed | create-admin | sure-sonu"""
+"""Komut satırı: flask seed | create-admin | reset-password | expire-calls"""
 from datetime import date, timedelta
 
 import click
@@ -159,6 +159,20 @@ def register_cli(app):
         db.session.add(k)
         db.session.commit()
         click.echo(f"Yönetici oluşturuldu: {eposta}")
+
+    @app.cli.command("reset-password")
+    @click.option("--eposta", prompt="Kullanıcının e-postası")
+    @click.password_option("--parola", prompt="Yeni parola (en az 10 karakter)", confirmation_prompt=True)
+    def reset_password(eposta, parola):
+        """Parolasını unutan kullanıcıya yeni parola belirler. Önce kişinin hesap sahibi olduğunu doğrula."""
+        if len(parola) < 10:
+            raise click.ClickException("Parola en az 10 karakter olmalı.")
+        k = db.session.query(Kullanici).filter_by(eposta=eposta.strip().lower()).first()
+        if k is None:
+            raise click.ClickException("Bu e-posta ile hesap bulunamadı.")
+        k.set_password(parola)
+        db.session.commit()
+        click.echo("Parola güncellendi.")
 
     @app.cli.command("expire-calls")
     def expire_calls():

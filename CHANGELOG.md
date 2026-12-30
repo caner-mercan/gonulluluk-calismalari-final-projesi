@@ -1,5 +1,15 @@
 # Değişiklik günlüğü
 
+## 30.12.2026 · İlan açma düzeltmesi ve eksikler
+
+- **İlan açma:** giriş yapan her hesap türü ilan açabilir (önceden yalnızca hasta yakını). Onay akışı değişmedi.
+- Süresi dolmuş ama henüz işaretlenmemiş ilanlar 3 ilan sınırına ve mükerrer denetimine takılmaz.
+- Açıklamaya telefon yazılınca T.C. kimlik uyarısı yerine doğru yönlendirme gösterilir (açıklama herkese açık olduğu için telefon kabul edilmez).
+- Parola değiştirme ekranı ve `flask reset-password` komutu.
+- `scripts/yedek.py`: PostgreSQL yedek alma ve boş veritabanına geri yükleme.
+- Yönetici panelinden kullanılmayan bağış kutusu kaldırıldı; menü 1200 px altında katlanır.
+- README, dağıtım rehberi ve yol haritası güncellendi.
+
 ## Faz 3–6 (Gün 8–21)
 
 ### Faz 3 · İlan akışı ve yönetici onayı
