@@ -20,7 +20,14 @@
     </select>
   </div>
   <div class="col-12 col-sm-3"><button class="btn btn-kd-lacivert w-100" type="submit">Filtrele</button></div>
+  {% if sirala %}<input type="hidden" name="sirala" value="{{ sirala }}">{% endif %}
 </form>
+{# Tek dokunuşla aç / kapat: açık olan düğme dolu görünür, yeniden dokununca kapanır #}
+{% set filtre = {'uygun': 1} if uygun else {'sehir': sehir or none, 'kan_grubu': kan or none} %}
+<div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Hızlı seçenekler">
+  <a class="btn btn-sm {{ 'btn-kd-lacivert' if uygun else 'btn-outline-secondary' }}" {% if uygun %}aria-current="true"{% endif %} href="{{ url_for('ilan.liste', uygun=none if uygun else 1, sirala=sirala or none) }}">Bana uygun ({{ current_user.sehir }}, {{ current_user.kan_grubu }})</a>
+  <a class="btn btn-sm {{ 'btn-kd-lacivert' if sirala else 'btn-outline-secondary' }}" {% if sirala %}aria-current="true"{% endif %} href="{{ url_for('ilan.liste', sirala=none if sirala else 'sure', **filtre) }}">Süresi en yakın olan önce</a>
+</div>
 
 {% if ilanlar %}
 <div class="list-group mb-2">
@@ -39,7 +46,7 @@
 <div class="text-secondary small">{{ toplam }} aktif çağrı</div>
 {{ sayfalama(sayfa, sayfa_sayisi) }}
 {% else %}
-<div class="kd-bos">Bu filtreyle aktif çağrı bulunamadı.</div>
+<div class="kd-bos">{% if uygun %}Şu an profilindeki şehir ve kan grubuyla aynı aktif çağrı yok. <a href="{{ url_for('ilan.liste', sirala=sirala or none) }}">Tüm çağrıları gör</a>{% else %}Bu filtreyle aktif çağrı bulunamadı.{% endif %}</div>
 {% endif %}
 <div class="kd-not mt-4">İletişim bilgisi yalnızca ilanla eşleşen gönüllülere, ilan yayındayken gösterilir. Bağışa uygunluğu sağlık kuruluşu belirler.</div>
 {% endblock %}

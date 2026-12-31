@@ -1,5 +1,12 @@
 # Değişiklik günlüğü
 
+## 31.12.2026 (akşam) · "Bana uygun" süzgeci ve süreye göre sıralama
+
+- Aktif çağrılarda **"Bana uygun"** düğmesi: tek dokunuşla yalnızca profildeki şehir ve kan grubuyla aynı ilanlar listelenir; yeniden dokununca kapanır. Düğme kan grubunu adres satırına yazmaz. Bu bir tıbbi uygunluk değerlendirmesi değildir.
+- **"Süresi en yakın olan önce"** düğmesi: en az süresi kalan ilan başa gelir. Varsayılan sıralama (en yeni önce) değişmedi.
+- İki seçenek birlikte kullanılabilir; şehir / kan grubu filtresi ve sayfalar arasında geçişte korunur.
+- Veritabanı değişikliği yok. Testler: SQLite 315 geçti · PostgreSQL 16: 314 geçti, 1 atlandı.
+
 ## 31.12.2026 · Bekleyen ilanı düzenleme ve durum açıklamaları
 
 - **İlan düzenleme:** ilan sahibi, "incelemede" olan ilanını İlanlarım veya ilan detayından düzeltebilir. Yayındaki veya kapanmış ilan düzenlenemez; başkası ve yönetici ilanı düzenleyemez.

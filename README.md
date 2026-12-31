@@ -90,6 +90,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `test_kimlik.py` | kayıt, giriş/çıkış, CSRF, roller, profil |
 | `test_ilan.py` | ilan akışı, durum makinesi, moderasyon, süre sonu, yönetici günlüğü |
 | `test_ilan_duzenleme.py` | onay bekleyen ilanı düzenleme, görülmeyen değişikliğin onaylanamaması, durum açıklamaları |
+| `test_ilan_suzgec.py` | "Bana uygun" süzgeci, süresi en yakın olanı öne alma, sayfalamayla birlikte çalışma |
 | `test_esleme_bildirim.py` | eşleştirme, aktif çağrı listesi, bildirimler, iletişim gizliliği, e-posta |
 | `test_bagis_hesap.py` | bağış kaydı ve sayaç, hesap/veri silme, veri indirme |
 | `test_parola.py` | parola değiştirme, deneme sınırı, `reset-password` komutu |
@@ -117,7 +118,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (308 test)
+tests/          pytest (315 test)
 scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği

@@ -82,6 +82,9 @@ Yukarıdaki performans ölçümleri 17.12.2026 sürümüne aittir.
 Bekleyen ilanı düzenleme ve durum açıklamaları eklendikten sonra: SQLite **308 geçti**, PostgreSQL 16 **307 geçti, 1 atlandı**.
 Değişen ekranlar (ilan formu, düzenleme, İlanlarım, ilan detayı, onay kuyruğu) 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
 
+"Bana uygun" süzgeci ve süreye göre sıralama eklendikten sonra (akşam): SQLite **315 geçti**, PostgreSQL 16 **314 geçti, 1 atlandı**.
+Aktif çağrılar sayfası 5 ayrı seçenekle 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
+
 ## 7. Doğrulanamayanlar
 
 - Docker imajı ve `docker compose up` (bu ortamda Docker servisi yok).

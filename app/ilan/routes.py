@@ -19,6 +19,10 @@ def liste():
     kan = request.args.get("kan_grubu", "")
     sehir = sehir if sehir in ILLER else ""
     kan = kan if kan in KAN_GRUPLARI else ""
+    benim = (g.user.sehir, g.user.kan_grubu)
+    if request.args.get("uygun") == "1":  # tek dokunuş: profildeki şehir ve kan grubu (adrese yazılmaz)
+        sehir, kan = benim
+    sirala = "sure" if request.args.get("sirala") == "sure" else ""
     try:
         sayfa = max(1, int(request.args.get("sayfa", 1)))
     except ValueError:
@@ -30,8 +34,12 @@ def liste():
     if kan:
         sorgu = sorgu.where(AcilCagri.kan_grubu == kan)
     toplam = db.session.scalar(select(func.count()).select_from(sorgu.subquery()))
+    if sirala:
+        siralama = (AcilCagri.son_gecerlilik, AcilCagri.cagri_id)
+    else:
+        siralama = (AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
     ilanlar = db.session.scalars(
-        sorgu.order_by(AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
+        sorgu.order_by(*siralama)
         .limit(SAYFA_BOYUTU).offset((sayfa - 1) * SAYFA_BOYUTU)
     ).all()
     eslesenler = set(db.session.scalars(
@@ -40,7 +48,7 @@ def liste():
     return render_template(
         "ilan/liste.html", ilanlar=ilanlar, eslesenler=eslesenler, sehir=sehir, kan=kan,
         sayfa=sayfa, toplam=toplam, sayfa_sayisi=max(1, -(-toplam // SAYFA_BOYUTU)),
-        iller=ILLER, kan_gruplari=KAN_GRUPLARI,
+        iller=ILLER, kan_gruplari=KAN_GRUPLARI, uygun=(sehir, kan) == benim, sirala=sirala,
     )
 
 
