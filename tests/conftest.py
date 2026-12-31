@@ -96,6 +96,10 @@ def form_gonder(client, url, veri, form_sayfasi=None, **kw):
     """Önce formu açıp CSRF belirtecini alır, sonra POST eder (gerçek tarayıcı akışı)."""
     veri = dict(veri)
     veri["csrf_token"] = csrf_al(client, form_sayfasi or url)
+    m = re.fullmatch(r"/yonetici/ilan/(\d+)/(?:onayla|reddet)", url)
+    if m and "iz" not in veri:  # onay kuyruğundaki gizli alan: yöneticinin gördüğü güncel içerik
+        cagri = db.session.get(AcilCagri, int(m.group(1)), populate_existing=True)
+        veri["iz"] = cagri.icerik_izi() if cagri else ""
     return client.post(url, data=veri, **kw)
 
 

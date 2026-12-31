@@ -15,6 +15,7 @@ from ..sabitler import GECERLILIK_SAATLERI, MAX_ACIK_ILAN
 from ..services import eslesen_gonullulere_bildir, log_yaz
 
 ACIK = ("incelemede", "aktif")
+DUZENLENEMEZ = "Bu ilan artık incelemede değil; düzenlenemez. Bilgi yanlışsa ilanı iptal edip yenisini açabilirsin."
 
 GECISLER = {
     "incelemede": {"aktif", "reddedildi", "iptal", "suresi_doldu"},
@@ -34,7 +35,7 @@ class GecisHatasi(IlanHatasi):
     pass
 
 
-def gecis_yap(cagri, yeni, **ek_alanlar):
+def gecis_yap(cagri, yeni, kosullar=(), **ek_alanlar):
     """Durumu atomik biçimde değiştirir: yalnızca izinli geçiş ve yalnızca durum hâlâ okunduğumuz gibiyse.
 
     Aynı anda iki yönetici aynı ilanı onaylamaya çalışırsa yalnızca biri kazanır.
@@ -44,12 +45,12 @@ def gecis_yap(cagri, yeni, **ek_alanlar):
         raise GecisHatasi(f"'{eski}' durumundaki ilan '{yeni}' durumuna geçirilemez.")
     sonuc = db.session.execute(
         update(AcilCagri)
-        .where(AcilCagri.cagri_id == cagri.cagri_id, AcilCagri.durum == eski)
+        .where(AcilCagri.cagri_id == cagri.cagri_id, AcilCagri.durum == eski, *kosullar)
         .values(durum=yeni, **ek_alanlar)
     )
     if sonuc.rowcount != 1:
         db.session.refresh(cagri)
-        raise GecisHatasi("İlanın durumu bu sırada başka bir işlemle değişti. Sayfayı yenile.")
+        raise GecisHatasi("İlan bu sırada başka bir işlemle değişti. Sayfayı yenile.")
     db.session.refresh(cagri)
     return cagri
 
@@ -83,6 +84,21 @@ def _islem(fonksiyon):
     return sarmal
 
 
+def _mukerrer_denetle(kullanici, sehir, kan_grubu, kurum_adi, simdi, haric_id=None):
+    sorgu = select(func.count()).select_from(AcilCagri).where(
+        AcilCagri.olusturan_id == kullanici.kullanici_id,
+        AcilCagri.durum.in_(ACIK),
+        AcilCagri.son_gecerlilik > simdi,
+        AcilCagri.sehir == sehir,
+        AcilCagri.kan_grubu == kan_grubu,
+        func.lower(AcilCagri.kurum_adi) == kurum_adi.lower(),
+    )
+    if haric_id is not None:
+        sorgu = sorgu.where(AcilCagri.cagri_id != haric_id)
+    if db.session.scalar(sorgu):
+        raise IlanHatasi("Aynı kurum, şehir ve kan grubu için zaten açık bir ilanın var.")
+
+
 @_islem
 def ilan_olustur(kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, gecerlilik_saat):
     """UC-07: ilan her zaman 'incelemede' başlar."""
@@ -100,18 +116,7 @@ def ilan_olustur(kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, 
             f"Aynı anda en fazla {MAX_ACIK_ILAN} açık ilanın olabilir. Önce birini kapat veya sonuçlanmasını bekle."
         )
     kurum_adi = kurum_adi.strip()
-    mukerrer = db.session.scalar(
-        select(func.count()).select_from(AcilCagri).where(
-            AcilCagri.olusturan_id == kullanici.kullanici_id,
-            AcilCagri.durum.in_(ACIK),
-            AcilCagri.son_gecerlilik > simdi,
-            AcilCagri.sehir == sehir,
-            AcilCagri.kan_grubu == kan_grubu,
-            func.lower(AcilCagri.kurum_adi) == kurum_adi.lower(),
-        )
-    )
-    if mukerrer:
-        raise IlanHatasi("Aynı kurum, şehir ve kan grubu için zaten açık bir ilanın var.")
+    _mukerrer_denetle(kullanici, sehir, kan_grubu, kurum_adi, simdi)
     cagri = AcilCagri(
         olusturan_id=kullanici.kullanici_id, sehir=sehir, kan_grubu=kan_grubu, kurum_adi=kurum_adi,
         iletisim=iletisim.strip(), aciklama=(aciklama or "").strip() or None, durum="incelemede",
@@ -122,13 +127,54 @@ def ilan_olustur(kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, 
 
 
 @_islem
-def onayla(cagri, yonetici):
-    """UC-08: onay + eşleştirme + günlük tek işlemde. Dönüş: (bildirim sayısı, bildirim alan kullanıcı id'leri)."""
+def duzenle(cagri, kullanici, *, sehir, kan_grubu, kurum_adi, iletisim, aciklama, gecerlilik_saat):
+    """İlan sahibi, onay bekleyen ilanını düzeltir. Durum değişmez; yayındaki ilan düzenlenemez (onaysız içerik yayınlanmasın).
+
+    Süre her zaman ilk gönderim anından sayılır: düzenleyerek 72 saat sınırı uzatılamaz.
+    """
+    if cagri.olusturan_id != kullanici.kullanici_id:
+        raise PermissionError("Bu ilan senin değil.")
+    if gecerlilik_saat not in GECERLILIK_SAATLERI:
+        raise IlanHatasi("Geçerlilik süresi seçeneklerden biri olmalı.")
+    simdi = utcnow()
+    son_gecerlilik = cagri.olusturma_tarihi + timedelta(hours=gecerlilik_saat)
+    if son_gecerlilik <= simdi:
+        raise IlanHatasi("Seçtiğin süre, ilanı ilk gönderdiğin andan sayıldığında çoktan dolmuş. Daha uzun bir süre seç.")
+    kurum_adi = kurum_adi.strip()
+    _mukerrer_denetle(kullanici, sehir, kan_grubu, kurum_adi, simdi, haric_id=cagri.cagri_id)
+    # Koşullu UPDATE: yönetici bu sırada onayladıysa/reddettiyse düzenleme uygulanmaz
+    sonuc = db.session.execute(
+        update(AcilCagri)
+        .where(AcilCagri.cagri_id == cagri.cagri_id, AcilCagri.durum == "incelemede", AcilCagri.son_gecerlilik > simdi)
+        .values(sehir=sehir, kan_grubu=kan_grubu, kurum_adi=kurum_adi, iletisim=iletisim.strip(),
+                aciklama=(aciklama or "").strip() or None, son_gecerlilik=son_gecerlilik)
+    )
+    if sonuc.rowcount != 1:
+        raise GecisHatasi(DUZENLENEMEZ)
+    db.session.refresh(cagri)
+    return cagri
+
+
+def _gorulen_icerik(cagri, iz):
+    """Yöneticinin gördüğü içerik hâlâ aynı mı? Dönüş: geçiş UPDATE'ine eklenecek koşullar (araya giren düzenlemeye karşı)."""
+    if iz != cagri.icerik_izi():
+        raise IlanHatasi("İlan sen incelerken düzenlenmiş. İşlem yapılmadı; güncel hâlini okuyup yeniden karar ver.")
+    return [getattr(AcilCagri, alan) == getattr(cagri, alan) for alan in AcilCagri.DUZENLENEBILIR]
+
+
+@_islem
+def onayla(cagri, yonetici, iz):
+    """UC-08: onay + eşleştirme + günlük tek işlemde. Dönüş: (bildirim sayısı, bildirim alan kullanıcı id'leri).
+
+    iz: yöneticinin ekranındaki içeriğin izi (AcilCagri.icerik_izi).
+    """
     if cagri.son_gecerlilik <= utcnow():
         gecis_yap(cagri, "suresi_doldu")
         db.session.commit()
         raise IlanHatasi("İlanın geçerlilik süresi dolmuş; onaylanamaz.")
-    gecis_yap(cagri, "aktif")
+    if cagri.durum != "incelemede":
+        raise GecisHatasi("Bu ilan artık incelemede değil.")
+    gecis_yap(cagri, "aktif", kosullar=_gorulen_icerik(cagri, iz))
     onceki = db.session.scalar(select(func.coalesce(func.max(Bildirim.bildirim_id), 0)))
     sayi = eslesen_gonullulere_bildir(cagri.cagri_id)
     alicilar = list(db.session.scalars(
@@ -139,12 +185,14 @@ def onayla(cagri, yonetici):
 
 
 @_islem
-def reddet(cagri, yonetici, gerekce):
+def reddet(cagri, yonetici, gerekce, iz):
     """UC-08: red gerekçesi zorunlu."""
     gerekce = (gerekce or "").strip()
     if len(gerekce) < 5:
         raise IlanHatasi("Red gerekçesi en az 5 karakter olmalı.")
-    gecis_yap(cagri, "reddedildi", ret_gerekcesi=gerekce)
+    if cagri.durum != "incelemede":
+        raise GecisHatasi("Bu ilan artık incelemede değil.")
+    gecis_yap(cagri, "reddedildi", kosullar=_gorulen_icerik(cagri, iz), ret_gerekcesi=gerekce)
     log_yaz(yonetici.kullanici_id, "REDDET", cagri.cagri_id, gerekce)
     return cagri
 

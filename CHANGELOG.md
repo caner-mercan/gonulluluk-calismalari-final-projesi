@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## 31.12.2026 · Bekleyen ilanı düzenleme ve durum açıklamaları
+
+- **İlan düzenleme:** ilan sahibi, "incelemede" olan ilanını İlanlarım veya ilan detayından düzeltebilir. Yayındaki veya kapanmış ilan düzenlenemez; başkası ve yönetici ilanı düzenleyemez.
+- Geçerlilik süresi ilk gönderim anından sayılmaya devam eder; düzenleyerek 72 saat sınırı aşılamaz.
+- **Onay güvenliği:** yönetici ilanı incelerken metin değişirse onay ve red işlemi durur, güncel hâlini yeniden okuması istenir. Böylece görülmemiş metin yayınlanmaz.
+- İlanlarım ve ilan detayında ilan sahibine her durumun ne anlama geldiği yazılır (ör. "Yönetici onayı bekliyor"); ilan formuna "İlanı gönderince ne olur?" bölümü eklendi.
+- Süresi geçmiş ama henüz işaretlenmemiş ilan, sahibine "Süresi doldu" olarak görünür.
+- Veritabanı değişikliği yok. Testler: SQLite 308 geçti · PostgreSQL 16: 307 geçti, 1 atlandı.
+
 ## 30.12.2026 · İlan açma düzeltmesi ve eksikler
 
 - **İlan açma:** giriş yapan her hesap türü ilan açabilir (önceden yalnızca hasta yakını). Onay akışı değişmedi.

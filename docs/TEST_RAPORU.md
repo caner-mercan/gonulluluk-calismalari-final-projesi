@@ -77,6 +77,11 @@ E-posta ile parola yenileme eklendikten sonra: SQLite **268 geçti**, PostgreSQL
 Erişilebilirlik taraması yeni sayfalarla yinelendi: 17 sayfa × 2 görünüm (axe-core 4.14.1), **0 ihlal**. Ekran görüntüleri yenilendi.
 Yukarıdaki performans ölçümleri 17.12.2026 sürümüne aittir.
 
+### 31.12.2026
+
+Bekleyen ilanı düzenleme ve durum açıklamaları eklendikten sonra: SQLite **308 geçti**, PostgreSQL 16 **307 geçti, 1 atlandı**.
+Değişen ekranlar (ilan formu, düzenleme, İlanlarım, ilan detayı, onay kuyruğu) 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
+
 ## 7. Doğrulanamayanlar
 
 - Docker imajı ve `docker compose up` (bu ortamda Docker servisi yok).

@@ -140,6 +140,8 @@ GET_MATRISI = [
     ("/ilanlar", GIRISLI), ("/ilan/yeni", GIRISLI),
     ("/ilanlarim", GIRISLI), ("/hesap/parola", GIRISLI),
     ("/ilan/{aktif}", GIRISLI), ("/ilan/{bekleyen}", {A: 302, G: 404, S: 200, D: 404, Y: 200}),
+    ("/ilan/{bekleyen}/duzenle", {A: 302, G: 404, S: 200, D: 404, Y: 404}),
+    ("/ilan/{aktif}/duzenle", {A: 302, G: 404, S: 302, D: 404, Y: 404}),
     ("/ilan/999999", {A: 302, G: 404, S: 404, D: 404, Y: 404}),
     ("/bildirimler", GIRISLI), ("/bagis", GIRISLI), ("/panel", GIRISLI), ("/profil", GIRISLI),
     ("/hesap/sil", {A: 302, G: 200, S: 200, D: 200, Y: 403}), ("/hesap/veri-indir", GIRISLI),
@@ -332,7 +334,8 @@ def test_csrf_belirtecsiz_post_reddedilir(senaryo, url):
 def test_csrf_yanlis_belirteci_reddeder_ve_moderasyon_korumali(senaryo):
     istemciler, ids = senaryo
     y = istemciler[Y]
-    for url in (f"/yonetici/ilan/{ids['bekleyen']}/onayla", f"/yonetici/ilan/{ids['bekleyen']}/reddet", f"/ilan/{ids['aktif']}/kapat"):
+    for url in (f"/yonetici/ilan/{ids['bekleyen']}/onayla", f"/yonetici/ilan/{ids['bekleyen']}/reddet", f"/ilan/{ids['aktif']}/kapat",
+                f"/ilan/{ids['bekleyen']}/duzenle"):
         assert y.post(url, data={"csrf_token": "sahte", "gerekce": "yeterince uzun"}).status_code == 400, url
     db.session.expire_all()
     assert db.session.get(AcilCagri, ids["bekleyen"]).durum == "incelemede"

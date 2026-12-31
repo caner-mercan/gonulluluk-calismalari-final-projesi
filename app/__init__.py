@@ -80,8 +80,9 @@ def create_app(env_name=None, overrides=None):
                 db.session.rollback()
         return {"current_user": kullanici, "okunmamis_sayisi": okunmamis, "bekleyen_sayisi": bekleyen}
 
-    from .sabitler import DURUM_ETIKETLERI, ILAN_ACABILEN_ROLLER
+    from .sabitler import DURUM_ACIKLAMALARI, DURUM_ETIKETLERI, ILAN_ACABILEN_ROLLER
 
+    app.jinja_env.globals["durum_aciklamalari"] = DURUM_ACIKLAMALARI
     app.jinja_env.globals["durum_etiketleri"] = DURUM_ETIKETLERI  # içe aktarılan makrolar da görebilsin
 
     app.jinja_env.globals["ilan_acabilen_roller"] = ILAN_ACABILEN_ROLLER

@@ -65,6 +65,37 @@ def yeni():
     return render_template("ilan/yeni.html", form=form), (400 if form.errors else 200)
 
 
+@bp.route("/ilan/<int:cagri_id>/duzenle", methods=["GET", "POST"])
+@login_required
+def duzenle(cagri_id):
+    """İlan sahibi, yalnızca onay bekleyen ilanını düzenler."""
+    cagri = db.get_or_404(AcilCagri, cagri_id)
+    if cagri.olusturan_id != g.user.kullanici_id:
+        abort(404)  # başkasının ilanının varlığı sızdırılmaz
+    if not cagri.duzenlenebilir_mi:
+        flash(servis.DUZENLENEMEZ, "warning")
+        return redirect(url_for("ilan.ilanlarim"))
+    form = IlanForm(obj=cagri)
+    if request.method == "GET":
+        form.gecerlilik_saat.data = str(round((cagri.son_gecerlilik - cagri.olusturma_tarihi).total_seconds() / 3600))
+    if form.validate_on_submit():
+        try:
+            servis.duzenle(
+                cagri, g.user, sehir=form.sehir.data, kan_grubu=form.kan_grubu.data, kurum_adi=form.kurum_adi.data,
+                iletisim=form.iletisim.data, aciklama=form.aciklama.data,
+                gecerlilik_saat=int(form.gecerlilik_saat.data),
+            )
+        except servis.GecisHatasi as e:
+            flash(str(e), "warning")
+            return redirect(url_for("ilan.ilanlarim"))
+        except servis.IlanHatasi as e:
+            form.form_errors.append(str(e))
+        else:
+            flash("İlanın güncellendi. Yönetici onayı bekliyor.", "success")
+            return redirect(url_for("ilan.ilanlarim"))
+    return render_template("ilan/yeni.html", form=form, cagri=cagri), (400 if form.errors else 200)
+
+
 @bp.get("/ilanlarim")
 @role_required(*ILAN_ACABILEN_ROLLER)
 def ilanlarim():
@@ -73,7 +104,7 @@ def ilanlarim():
         select(AcilCagri).where(AcilCagri.olusturan_id == g.user.kullanici_id)
         .order_by(AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
     ).all()
-    return render_template("ilan/ilanlarim.html", ilanlar=ilanlar, simdi=utcnow())
+    return render_template("ilan/ilanlarim.html", ilanlar=ilanlar)
 
 
 @bp.get("/ilan/<int:cagri_id>")

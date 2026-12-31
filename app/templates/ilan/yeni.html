@@ -1,13 +1,26 @@
 {% extends "base.html" %}
 {% from "_form.html" import alan %}
-{% block title %}İlan Ver{% endblock %}
+{% from "_rozet.html" import durum_rozet %}
+{% block title %}{{ "İlanı Düzenle" if cagri is defined else "İlan Ver" }}{% endblock %}
 {% block content %}
 <div class="kd-form mx-auto">
-  <h1 class="h3 kd-baslik mb-2">Acil kan ilanı ver</h1>
+  <h1 class="h3 kd-baslik mb-2">{{ "İlanı düzenle" if cagri is defined else "Acil kan ilanı ver" }}</h1>
   <div class="kd-not mb-3">
     İlanın yayınlanmadan önce yönetici tarafından incelenir. <strong>Hasta adı, tanı veya T.C. kimlik numarası yazma.</strong>
     KanDostum tıbbi karar vermez; bağışa uygunluğu kan merkezi belirler.
   </div>
+  {% if cagri is defined %}
+  <p>{{ durum_rozet('incelemede') }} Yönetici onayı bekliyor. Onaylandıktan sonra düzenleyemezsin.</p>
+  {% else %}
+  <details class="mb-3">
+    <summary class="fw-bold">İlanı gönderince ne olur?</summary>
+    <ol class="mb-0 mt-2">
+      <li>{{ durum_rozet('incelemede') }} Yönetici onayı bekler. Bu sırada <strong>İlanlarım</strong> ekranından düzenleyebilirsin.</li>
+      <li>{{ durum_rozet('aktif') }} Onaylanınca yayınlanır; aynı şehir ve kan grubundaki, bildirim izni açık üyelere bildirim gider.</li>
+      <li>{{ durum_rozet('reddedildi') }} Onaylanmazsa gerekçesini <strong>İlanlarım</strong> ekranında görürsün.</li>
+    </ol>
+  </details>
+  {% endif %}
   {% for h in form.form_errors %}<div class="alert alert-danger" role="alert">{{ h }}</div>{% endfor %}
   <form method="post" novalidate>
     {{ form.hidden_tag() }}
@@ -16,9 +29,10 @@
     {{ alan(form.kan_grubu) }}
     {{ alan(form.iletisim, type='tel', autocomplete='tel', yardim='Yalnızca eşleşen gönüllülere gösterilir.') }}
     {{ alan(form.aciklama, rows=3, yardim='Örn. ihtiyaç duyulan ünite sayısı, hangi servise başvurulacağı. En fazla 500 karakter.') }}
-    {{ alan(form.gecerlilik_saat, yardim='Süre dolunca ilan otomatik kapanır.') }}
+    {{ alan(form.gecerlilik_saat, yardim='Süre, ilanı ilk gönderdiğin andan (' ~ (cagri.olusturma_tarihi|yerel) ~ ') itibaren sayılır.' if cagri is defined else 'Süre dolunca ilan otomatik kapanır.') }}
     {{ alan(form.onay) }}
-    <button class="btn btn-kd w-100" type="submit">İlanı Gönder</button>
+    <button class="btn btn-kd w-100" type="submit">{{ "Değişiklikleri Kaydet" if cagri is defined else "İlanı Gönder" }}</button>
+    {% if cagri is defined %}<a class="btn btn-outline-secondary w-100 mt-2" href="{{ url_for('ilan.ilanlarim') }}">Vazgeç</a>{% endif %}
   </form>
 </div>
 {% endblock %}

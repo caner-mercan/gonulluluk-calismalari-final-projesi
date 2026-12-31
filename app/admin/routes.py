@@ -46,7 +46,7 @@ def ilanlar():
 def onayla(cagri_id):
     cagri = db.get_or_404(AcilCagri, cagri_id)
     try:
-        sayi, alicilar = servis.onayla(cagri, g.user)
+        sayi, alicilar = servis.onayla(cagri, g.user, request.form.get("iz", ""))
     except servis.IlanHatasi as e:
         flash(str(e), "warning")
     else:
@@ -64,7 +64,7 @@ def reddet(cagri_id):
         flash("Reddetmek için gerekçe (en az 5 karakter) yazmalısın.", "danger")
         return redirect(url_for("admin.ilanlar")), 303
     try:
-        servis.reddet(cagri, g.user, form.gerekce.data)
+        servis.reddet(cagri, g.user, form.gerekce.data, request.form.get("iz", ""))
     except servis.IlanHatasi as e:
         flash(str(e), "warning")
     else:

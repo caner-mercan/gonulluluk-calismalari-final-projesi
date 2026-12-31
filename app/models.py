@@ -108,6 +108,22 @@ class AcilCagri(db.Model):
         "Bildirim", back_populates="cagri", cascade="all, delete-orphan", passive_deletes=True
     )
 
+    # İlan sahibinin incelemedeyken değiştirebildiği alanlar
+    DUZENLENEBILIR = ("sehir", "kan_grubu", "kurum_adi", "iletisim", "aciklama", "son_gecerlilik")
+
+    def icerik_izi(self):
+        """İçerik değişince değişen kısa iz: yönetici yalnızca ekranda gördüğü içeriği onaylayabilir."""
+        return hashlib.sha256(repr([getattr(self, a) for a in self.DUZENLENEBILIR]).encode("utf-8")).hexdigest()[:16]
+
+    @property
+    def gorunen_durum(self):
+        """Süre sonu görevi gecikse bile süresi geçen açık ilan 'süresi doldu' görünür."""
+        return "suresi_doldu" if self.durum in ("incelemede", "aktif") and self.son_gecerlilik <= utcnow() else self.durum
+
+    @property
+    def duzenlenebilir_mi(self):
+        return self.gorunen_durum == "incelemede"
+
 
 class Bildirim(db.Model):
     __tablename__ = "bildirimler"

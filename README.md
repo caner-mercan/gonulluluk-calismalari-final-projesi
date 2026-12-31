@@ -48,7 +48,7 @@ flask run                          # http://127.0.0.1:5000
 | İşlem | Gönüllü | Hasta yakını | Yönetici |
 |---|---|---|---|
 | Aktif çağrıları ve bildirimleri görme | ✓ | ✓ | ✓ |
-| İlan açma, kendi ilanını kapatma | ✓ | ✓ | ✓ |
+| İlan açma, onay bekleyen kendi ilanını düzenleme, kendi ilanını kapatma | ✓ | ✓ | ✓ |
 | Bağış kaydı tutma | ✓ | ✓ | — |
 | İlan onaylama / reddetme, işlem günlüğü | — | — | ✓ |
 
@@ -89,6 +89,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `test_veritabani.py` | kısıtlar, FK davranışları, salt-ekleme günlüğü, migration zinciri, referans şema uyumu, seed, yük verisi |
 | `test_kimlik.py` | kayıt, giriş/çıkış, CSRF, roller, profil |
 | `test_ilan.py` | ilan akışı, durum makinesi, moderasyon, süre sonu, yönetici günlüğü |
+| `test_ilan_duzenleme.py` | onay bekleyen ilanı düzenleme, görülmeyen değişikliğin onaylanamaması, durum açıklamaları |
 | `test_esleme_bildirim.py` | eşleştirme, aktif çağrı listesi, bildirimler, iletişim gizliliği, e-posta |
 | `test_bagis_hesap.py` | bağış kaydı ve sayaç, hesap/veri silme, veri indirme |
 | `test_parola.py` | parola değiştirme, deneme sınırı, `reset-password` komutu |
@@ -116,7 +117,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (272 test)
+tests/          pytest (308 test)
 scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği

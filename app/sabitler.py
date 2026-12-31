@@ -31,5 +31,15 @@ DURUM_ETIKETLERI = {
     "iptal": ("İptal edildi", "secondary"),
     "suresi_doldu": ("Süresi doldu", "secondary"),
 }
+# İlan sahibine gösterilen açıklamalar (İlanlarım ve ilan detayı)
+DURUM_ACIKLAMALARI = {
+    "incelemede": "Yönetici onayı bekliyor. Şu an yalnızca sen ve yönetici görebilir; onaylanana kadar düzenleyebilirsin.",
+    "aktif": "Yayında. Eşleşen gönüllüler iletişim telefonunu görebilir. Yayındaki ilan düzenlenemez; "
+             "bilgi yanlışsa iptal edip yeni ilan aç.",
+    "reddedildi": "Yönetici onaylamadı, yayınlanmadı. Gerekçeye göre düzelterek yeni ilan açabilirsin.",
+    "karsilandi": "İhtiyaç karşılandı olarak kapatıldı. Aktif çağrılarda görünmez.",
+    "iptal": "İptal edildi. Aktif çağrılarda görünmez.",
+    "suresi_doldu": "Geçerlilik süresi doldu. Aktif çağrılarda görünmez; ihtiyaç sürüyorsa yeni ilan aç.",
+}
 GECERLILIK_SAATLERI = (6, 12, 24, 48, 72)  # moderasyon kuralı K5: en çok 72 saat
 MAX_ACIK_ILAN = 3  # kullanıcı başına aynı anda incelemede + aktif ilan sınırı (kötüye kullanımı azaltır)

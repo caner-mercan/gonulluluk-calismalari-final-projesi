@@ -42,12 +42,14 @@
     <div class="col-12 col-md-4">
       <form method="post" action="{{ url_for('admin.onayla', cagri_id=c.cagri_id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="iz" value="{{ c.icerik_izi() }}">
         <button class="btn btn-success w-100" type="submit">Onayla ve eşleştir</button>
       </form>
     </div>
     <div class="col-12 col-md-8">
       <form method="post" action="{{ url_for('admin.reddet', cagri_id=c.cagri_id) }}" class="d-flex flex-column flex-sm-row gap-2">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="iz" value="{{ c.icerik_izi() }}">
         <label class="visually-hidden" for="gerekce-{{ c.cagri_id }}">Red gerekçesi</label>
         <textarea class="form-control" id="gerekce-{{ c.cagri_id }}" name="gerekce" rows="1" minlength="5" maxlength="500" placeholder="Red gerekçesi (zorunlu)" required></textarea>
         <button class="btn btn-outline-danger text-nowrap" type="submit">Reddet</button>

@@ -12,13 +12,15 @@
     <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
       <div>
         <a class="fw-bold" href="{{ url_for('ilan.detay', cagri_id=c.cagri_id) }}"><span class="kan-rozet">{{ c.kan_grubu }}</span> · {{ c.kurum_adi }}</a>
-        <div class="small text-secondary">{{ c.sehir }} · {{ c.olusturma_tarihi|yerel }}{% if c.durum == 'aktif' %} · {{ c.son_gecerlilik|kalan }}{% endif %}</div>
+        <div class="small text-secondary">{{ c.sehir }} · {{ c.olusturma_tarihi|yerel }}{% if c.gorunen_durum in ('incelemede', 'aktif') %} · {{ c.son_gecerlilik|kalan }}{% endif %}</div>
       </div>
-      {{ durum_rozet(c.durum) }}
+      {{ durum_rozet(c.gorunen_durum) }}
     </div>
+    <p class="small mt-2 mb-0">{{ durum_aciklamalari[c.gorunen_durum] }}</p>
     {% if c.durum == 'reddedildi' and c.ret_gerekcesi %}<div class="kd-not mt-2"><strong>Red gerekçesi:</strong> {{ c.ret_gerekcesi }}</div>{% endif %}
     {% if c.durum in ('incelemede', 'aktif') %}
     <form method="post" action="{{ url_for('ilan.kapat', cagri_id=c.cagri_id) }}" class="d-flex flex-wrap gap-2 mt-2">
+      {% if c.duzenlenebilir_mi %}<a class="btn btn-kd-lacivert btn-sm" href="{{ url_for('ilan.duzenle', cagri_id=c.cagri_id) }}">Düzenle</a>{% endif %}
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% if c.durum == 'aktif' %}<button class="btn btn-success btn-sm" name="islem" value="karsilandi" type="submit">İhtiyaç karşılandı</button>{% endif %}
       <button class="btn btn-outline-secondary btn-sm" name="islem" value="iptal" type="submit">İlanı iptal et</button>

@@ -5,12 +5,13 @@
 <article class="kd-form mx-auto">
   <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
     <h1 class="h3 kd-baslik mb-0"><span class="kan-rozet">{{ cagri.kan_grubu }}</span> kan grubu aranıyor</h1>
-    {{ durum_rozet(cagri.durum) }}
+    {{ durum_rozet(cagri.gorunen_durum) }}
   </div>
+  {% if sahibi %}<p class="small">{{ durum_aciklamalari[cagri.gorunen_durum] }}</p>{% endif %}
   <dl class="row">
     <dt class="col-4">Kurum</dt><dd class="col-8">{{ cagri.kurum_adi }}</dd>
     <dt class="col-4">Şehir</dt><dd class="col-8">{{ cagri.sehir }}</dd>
-    <dt class="col-4">Yayın</dt><dd class="col-8">{{ cagri.olusturma_tarihi|yerel }}</dd>
+    <dt class="col-4">{{ "Gönderim" if cagri.durum in ("incelemede", "reddedildi") else "Yayın" }}</dt><dd class="col-8">{{ cagri.olusturma_tarihi|yerel }}</dd>
     <dt class="col-4">Süre</dt><dd class="col-8">{{ cagri.son_gecerlilik|yerel }} ({{ cagri.son_gecerlilik|kalan }})</dd>
     {% if cagri.aciklama %}<dt class="col-4">Açıklama</dt><dd class="col-8">{{ cagri.aciklama }}</dd>{% endif %}
     <dt class="col-4">İletişim</dt>
@@ -25,6 +26,7 @@
   {% if eslesti and herkese_acik %}<div class="alert alert-success" role="status">Bu ilan şehrin ve kan grubunla eşleşti.</div>{% endif %}
   {% if sahibi and cagri.durum in ('incelemede', 'aktif') %}
   <form method="post" action="{{ url_for('ilan.kapat', cagri_id=cagri.cagri_id) }}" class="d-flex flex-wrap gap-2 mb-3">
+    {% if cagri.duzenlenebilir_mi %}<a class="btn btn-kd-lacivert btn-sm" href="{{ url_for('ilan.duzenle', cagri_id=cagri.cagri_id) }}">Düzenle</a>{% endif %}
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     {% if cagri.durum == 'aktif' %}<button class="btn btn-success btn-sm" name="islem" value="karsilandi" type="submit">İhtiyaç karşılandı</button>{% endif %}
     <button class="btn btn-outline-secondary btn-sm" name="islem" value="iptal" type="submit">İlanı iptal et</button>
