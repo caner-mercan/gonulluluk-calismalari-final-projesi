@@ -9,11 +9,27 @@ from ..extensions import db
 from ..ilan import servis
 from ..ilan.forms import RedForm
 from ..models import AcilCagri, Kullanici, YoneticiLog, utcnow
-from ..sabitler import CAGRI_DURUMLARI, ISLEM_TURLERI
+from ..sabitler import CAGRI_DURUMLARI, ILLER, ISLEM_TURLERI, KAN_GRUPLARI, SURE_UYARI_SAATI
 from ..zaman import UTC, YEREL_SAAT
 from . import bp
 
 SAYFA_BOYUTU = 30
+KUYRUK_SINIRI = 100
+
+
+def _suzgec(kaynak):
+    """Onay kuyruğu süzgeci (adres satırından veya formdan); listede olmayan değer yok sayılır."""
+    sehir, kan = kaynak.get("sehir", ""), kaynak.get("kan_grubu", "")
+    return {
+        "sehir": sehir if sehir in ILLER else None,
+        "kan_grubu": kan if kan in KAN_GRUPLARI else None,
+        "sirala": "sure" if kaynak.get("sirala") == "sure" else None,
+    }
+
+
+def _kuyruga_don():
+    """Karardan sonra yönetici aynı süzgeçle kuyruğa döner."""
+    return redirect(url_for("admin.ilanlar", **_suzgec(request.form)))
 
 
 @bp.get("/yonetici")
@@ -31,14 +47,28 @@ def ilanlar():
     durum = request.args.get("durum", "incelemede")
     if durum not in CAGRI_DURUMLARI:
         durum = "incelemede"
+    suzgec = _suzgec(request.args)
+    simdi = utcnow()
+    uyari_siniri = simdi + timedelta(hours=SURE_UYARI_SAATI)
     sorgu = select(AcilCagri).where(AcilCagri.durum == durum)
+    siralama = (AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
     if durum == "incelemede":
-        sorgu = sorgu.where(AcilCagri.son_gecerlilik > utcnow())  # süresi geçmiş bekleyenler kuyrukta görünmez
-    kayitlar = db.session.scalars(
-        sorgu.order_by(AcilCagri.olusturma_tarihi.asc() if durum == "incelemede" else AcilCagri.olusturma_tarihi.desc())
-        .limit(100)
-    ).all()
-    return render_template("admin/kuyruk.html", ilanlar=kayitlar, durum=durum, durumlar=CAGRI_DURUMLARI, red_form=RedForm())
+        sorgu = sorgu.where(AcilCagri.son_gecerlilik > simdi)  # süresi geçmiş bekleyenler kuyrukta görünmez
+        siralama = (AcilCagri.olusturma_tarihi, AcilCagri.cagri_id)
+        if suzgec["sirala"]:
+            siralama = (AcilCagri.son_gecerlilik, AcilCagri.cagri_id)
+    if suzgec["sehir"]:
+        sorgu = sorgu.where(AcilCagri.sehir == suzgec["sehir"])
+    if suzgec["kan_grubu"]:
+        sorgu = sorgu.where(AcilCagri.kan_grubu == suzgec["kan_grubu"])
+    toplam = db.session.scalar(select(func.count()).select_from(sorgu.subquery()))
+    kayitlar = db.session.scalars(sorgu.order_by(*siralama).limit(KUYRUK_SINIRI)).all()
+    return render_template(
+        "admin/kuyruk.html", ilanlar=kayitlar, durum=durum, durumlar=CAGRI_DURUMLARI, suzgec=suzgec, toplam=toplam,
+        iller=ILLER, kan_gruplari=KAN_GRUPLARI, uyari_siniri=uyari_siniri, uyari_saati=SURE_UYARI_SAATI,
+        # Uyarı süzgeçten bağımsızdır: başka şehir seçiliyken de acil ilan gözden kaçmaz
+        suresi_az=servis.bekleyen_say(uyari_siniri) if durum == "incelemede" else 0,
+    )
 
 
 @bp.post("/yonetici/ilan/<int:cagri_id>/onayla")
@@ -52,7 +82,7 @@ def onayla(cagri_id):
     else:
         eposta = bildirim_eposta_gonder(cagri, alicilar)  # ayar kapalıysa 0
         flash(f"İlan onaylandı. {sayi} kişiye site içi bildirim gönderildi" + (f", {eposta} kişiye e-posta yollanıyor." if eposta else "."), "success")
-    return redirect(url_for("admin.ilanlar"))
+    return _kuyruga_don()
 
 
 @bp.post("/yonetici/ilan/<int:cagri_id>/reddet")
@@ -62,14 +92,14 @@ def reddet(cagri_id):
     form = RedForm()
     if not form.validate_on_submit():
         flash("Reddetmek için gerekçe (en az 5 karakter) yazmalısın.", "danger")
-        return redirect(url_for("admin.ilanlar")), 303
+        return _kuyruga_don(), 303
     try:
         servis.reddet(cagri, g.user, form.gerekce.data, request.form.get("iz", ""))
     except servis.IlanHatasi as e:
         flash(str(e), "warning")
     else:
         flash("İlan reddedildi ve gerekçe kaydedildi.", "info")
-    return redirect(url_for("admin.ilanlar"))
+    return _kuyruga_don()
 
 
 @bp.get("/yonetici/gunluk")

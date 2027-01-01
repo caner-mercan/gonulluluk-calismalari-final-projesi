@@ -2,14 +2,38 @@
 {% from "_rozet.html" import durum_rozet %}
 {% block title %}Yönetici · İlanlar{% endblock %}
 {% block content %}
+{% macro suzgec_alanlari() %}{% for ad, deger in suzgec.items() if deger %}<input type="hidden" name="{{ ad }}" value="{{ deger }}">{% endfor %}{% endmacro %}
 <h1 class="h3 kd-baslik mb-3">İlan moderasyonu</h1>
 <ul class="nav nav-pills mb-3" aria-label="Durum">
   {% for d in durumlar %}
-  <li class="nav-item"><a class="nav-link {{ 'active' if d == durum }}" href="{{ url_for('admin.ilanlar', durum=d) }}">{{ durum_etiketleri[d][0] }}</a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if d == durum }}" href="{{ url_for('admin.ilanlar', durum=d, **suzgec) }}">{{ durum_etiketleri[d][0] }}</a></li>
   {% endfor %}
 </ul>
 
+{% if suresi_az %}<div class="alert alert-warning" role="status">Onay bekleyen {{ suresi_az }} ilanın süresinin dolmasına {{ uyari_saati }} saatten az kaldı. Süresi dolan ilan onaylanamaz. <a class="alert-link" href="{{ url_for('admin.ilanlar', sirala='sure') }}">Önce bunları göster</a></div>{% endif %}
+<form method="get" class="row g-2 align-items-end mb-3" aria-label="İlanları filtrele">
+  <input type="hidden" name="durum" value="{{ durum }}">
+  {% if suzgec.sirala %}<input type="hidden" name="sirala" value="{{ suzgec.sirala }}">{% endif %}
+  <div class="col-12 col-sm-5 col-md-4">
+    <label class="form-label" for="f-sehir">Şehir</label>
+    <select class="form-select" id="f-sehir" name="sehir">
+      <option value="">Tüm şehirler</option>
+      {% for il in iller %}<option value="{{ il }}" {{ 'selected' if il == suzgec.sehir }}>{{ il }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-sm-4 col-md-3">
+    <label class="form-label" for="f-kan">Kan grubu</label>
+    <select class="form-select" id="f-kan" name="kan_grubu">
+      <option value="">Tümü</option>
+      {% for k in kan_gruplari %}<option value="{{ k }}" {{ 'selected' if k == suzgec.kan_grubu }}>{{ k }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-sm-3"><button class="btn btn-kd-lacivert w-100" type="submit">Filtrele</button></div>
+</form>
 {% if durum == 'incelemede' %}
+<div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Hızlı seçenekler">
+  <a class="btn btn-sm {{ 'btn-kd-lacivert' if suzgec.sirala else 'btn-outline-secondary' }}" {% if suzgec.sirala %}aria-current="true"{% endif %} href="{{ url_for('admin.ilanlar', sehir=suzgec.sehir, kan_grubu=suzgec.kan_grubu, sirala=none if suzgec.sirala else 'sure') }}">Süresi en yakın olan önce</a>
+</div>
 <details class="kd-not mb-3">
   <summary class="fw-bold">Moderasyon kontrol listesi (K1–K5)</summary>
   <ul class="mb-0 mt-2">
@@ -27,7 +51,7 @@
   <div class="d-flex flex-wrap justify-content-between gap-2">
     <div>
       <div class="fs-5"><span class="kan-rozet">{{ c.kan_grubu }}</span> · <span class="fw-bold">{{ c.kurum_adi }}</span></div>
-      <div class="small text-secondary">{{ c.sehir }} · Açılış {{ c.olusturma_tarihi|yerel }} · Son geçerlilik {{ c.son_gecerlilik|yerel }}</div>
+      <div class="small text-secondary">{{ c.sehir }} · Açılış {{ c.olusturma_tarihi|yerel }} · Son geçerlilik {{ c.son_gecerlilik|yerel }}{% if c.durum == 'incelemede' %} · {{ c.son_gecerlilik|kalan }}{% if c.son_gecerlilik <= uyari_siniri %} <span class="badge text-bg-danger">Süresi az kaldı</span>{% endif %}{% endif %}</div>
     </div>
     {{ durum_rozet(c.durum) }}
   </div>
@@ -43,6 +67,7 @@
       <form method="post" action="{{ url_for('admin.onayla', cagri_id=c.cagri_id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="iz" value="{{ c.icerik_izi() }}">
+        {{ suzgec_alanlari() }}
         <button class="btn btn-success w-100" type="submit">Onayla ve eşleştir</button>
       </form>
     </div>
@@ -50,6 +75,7 @@
       <form method="post" action="{{ url_for('admin.reddet', cagri_id=c.cagri_id) }}" class="d-flex flex-column flex-sm-row gap-2">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="iz" value="{{ c.icerik_izi() }}">
+        {{ suzgec_alanlari() }}
         <label class="visually-hidden" for="gerekce-{{ c.cagri_id }}">Red gerekçesi</label>
         <textarea class="form-control" id="gerekce-{{ c.cagri_id }}" name="gerekce" rows="1" minlength="5" maxlength="500" placeholder="Red gerekçesi (zorunlu)" required></textarea>
         <button class="btn btn-outline-danger text-nowrap" type="submit">Reddet</button>
@@ -64,6 +90,7 @@
   {% endif %}
 </section>
 {% else %}
-<div class="kd-bos">Bu durumda ilan yok.</div>
+<div class="kd-bos">{% if suzgec.sehir or suzgec.kan_grubu %}Bu filtreyle ilan bulunamadı. <a href="{{ url_for('admin.ilanlar', durum=durum, sirala=suzgec.sirala) }}">Filtreyi kaldır</a>{% else %}Bu durumda ilan yok.{% endif %}</div>
 {% endfor %}
+{% if ilanlar %}<div class="text-secondary small">{{ toplam }} ilan{% if toplam > ilanlar|length %} · ilk {{ ilanlar|length }} tanesi gösteriliyor{% endif %}</div>{% endif %}
 {% endblock %}

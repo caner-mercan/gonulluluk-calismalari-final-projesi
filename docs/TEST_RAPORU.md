@@ -90,6 +90,9 @@ Aktif çağrılar sayfası 5 ayrı seçenekle 360, 768 ve 1280 px'te tarandı (a
 "Yardımcı olabilirim" bildirimi eklendikten sonra: SQLite **328 geçti**, PostgreSQL 16 **327 geçti, 1 atlandı**. Yeni migration dolu veritabanında iki yönde denendi; kayıt kaybı yok.
 İlan detayı (gönüllü ve ilan sahibi), İlanlarım ve KVKK sayfaları 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
 
+Onay kuyruğuna süzgeç ve süre uyarısı eklendikten sonra (akşam): SQLite **339 geçti**, PostgreSQL 16 **338 geçti, 1 atlandı**.
+Onay kuyruğu 4 ayrı seçenekle 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
+
 ## 7. Doğrulanamayanlar
 
 - Docker imajı ve `docker compose up` (bu ortamda Docker servisi yok).

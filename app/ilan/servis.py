@@ -61,12 +61,13 @@ def aktif_ilanlar(simdi=None):
     return select(AcilCagri).where(AcilCagri.durum == "aktif", AcilCagri.son_gecerlilik > simdi)
 
 
-def bekleyen_say():
-    """Yönetici rozeti: onay bekleyen ve süresi dolmamış ilan sayısı."""
-    return db.session.scalar(
-        select(func.count()).select_from(AcilCagri)
-        .where(AcilCagri.durum == "incelemede", AcilCagri.son_gecerlilik > utcnow())
-    )
+def bekleyen_say(bitis_siniri=None):
+    """Onay bekleyen ve süresi dolmamış ilan sayısı. bitis_siniri verilirse yalnızca süresi o ana kadar dolacaklar."""
+    sorgu = select(func.count()).select_from(AcilCagri).where(
+        AcilCagri.durum == "incelemede", AcilCagri.son_gecerlilik > utcnow())
+    if bitis_siniri is not None:
+        sorgu = sorgu.where(AcilCagri.son_gecerlilik <= bitis_siniri)
+    return db.session.scalar(sorgu)
 
 
 def yardim_sayilari(cagri_idler):

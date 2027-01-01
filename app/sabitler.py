@@ -42,4 +42,5 @@ DURUM_ACIKLAMALARI = {
     "suresi_doldu": "Geçerlilik süresi doldu. Aktif çağrılarda görünmez; ihtiyaç sürüyorsa yeni ilan aç.",
 }
 GECERLILIK_SAATLERI = (6, 12, 24, 48, 72)  # moderasyon kuralı K5: en çok 72 saat
+SURE_UYARI_SAATI = 3  # onay kuyruğunda bundan az süresi kalan ilan için uyarı gösterilir
 MAX_ACIK_ILAN = 3  # kullanıcı başına aynı anda incelemede + aktif ilan sınırı (kötüye kullanımı azaltır)

@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 01.01.2027 (akşam) · Onay kuyruğunda süzgeç ve süre uyarısı
+
+- Yönetici, İlan moderasyonu sayfasında ilanları **şehre ve kan grubuna göre süzebilir**; süzgeç bütün durum sekmelerinde çalışır ve onay / red sonrasında korunur.
+- Onay bekleyen ilanın süresinin dolmasına **3 saatten az** kaldıysa sayfanın üstünde uyarı, ilanın yanında "Süresi az kaldı" yazısı çıkar. Uyarı, başka bir şehir seçiliyken de görünür. Her bekleyen ilanda kalan süre yazar.
+- **"Süresi en yakın olan önce"** düğmesi eklendi. Varsayılan sıralama (ilk gelen önce) değişmedi.
+- Listenin altında toplam ilan sayısı yazar; 100'den fazla ilan varsa yalnızca ilk 100'ün gösterildiği belirtilir.
+- Veritabanı değişikliği yok. Testler: SQLite 339 geçti · PostgreSQL 16: 338 geçti, 1 atlandı.
+
 ## 01.01.2027 · "Yardımcı olabilirim" bildirimi
 
 - Yayındaki ilanla **eşleşen** gönüllü, ilan sayfasında **"Yardımcı olabilirim"** diyebilir ve bunu **"Bildirimimi geri çek"** ile geri alabilir.

@@ -51,7 +51,7 @@ flask run                          # http://127.0.0.1:5000
 | İlan açma, onay bekleyen kendi ilanını düzenleme, kendi ilanını kapatma | ✓ | ✓ | ✓ |
 | Eşleştiği ilanda "Yardımcı olabilirim" deme ve geri çekme | ✓ | ✓ | ✓ |
 | Bağış kaydı tutma | ✓ | ✓ | — |
-| İlan onaylama / reddetme, işlem günlüğü | — | — | ✓ |
+| İlan onaylama / reddetme, onay kuyruğunu süzme, işlem günlüğü | — | — | ✓ |
 
 Her ilan **yönetici onayından sonra** yayınlanır. İlan açabilen hesap türleri `app/sabitler.py` içindeki `ILAN_ACABILEN_ROLLER` ile belirlenir.
 
@@ -92,6 +92,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `test_ilan.py` | ilan akışı, durum makinesi, moderasyon, süre sonu, yönetici günlüğü |
 | `test_ilan_duzenleme.py` | onay bekleyen ilanı düzenleme, görülmeyen değişikliğin onaylanamaması, durum açıklamaları |
 | `test_ilan_suzgec.py` | "Bana uygun" süzgeci, süresi en yakın olanı öne alma, sayfalamayla birlikte çalışma |
+| `test_kuyruk_suzgec.py` | onay kuyruğunda şehir / kan grubu süzgeci, süresi az kalan ilan uyarısı, karardan sonra süzgecin korunması |
 | `test_yardim.py` | "Yardımcı olabilirim" bildirimi: yetki, yalnızca sayı gösterme, geri çekme, migration'da veri kaybı olmaması |
 | `test_esleme_bildirim.py` | eşleştirme, aktif çağrı listesi, bildirimler, iletişim gizliliği, e-posta |
 | `test_bagis_hesap.py` | bağış kaydı ve sayaç, hesap/veri silme, veri indirme |
@@ -120,7 +121,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (328 test)
+tests/          pytest (339 test)
 scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği
