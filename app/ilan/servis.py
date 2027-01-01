@@ -10,7 +10,7 @@ from datetime import timedelta
 from sqlalchemy import func, select, update
 
 from ..extensions import db
-from ..models import AcilCagri, Bildirim, utcnow
+from ..models import AcilCagri, Bildirim, Kullanici, utcnow
 from ..sabitler import GECERLILIK_SAATLERI, MAX_ACIK_ILAN
 from ..services import eslesen_gonullulere_bildir, log_yaz
 
@@ -67,6 +67,16 @@ def bekleyen_say():
         select(func.count()).select_from(AcilCagri)
         .where(AcilCagri.durum == "incelemede", AcilCagri.son_gecerlilik > utcnow())
     )
+
+
+def yardim_sayilari(cagri_idler):
+    """İlan başına "Yardımcı olabilirim" diyen üye sayısı: {cagri_id: sayı}. Yalnızca sayı döner, kimlik dönmez."""
+    return dict(db.session.execute(
+        select(Bildirim.cagri_id, func.count())
+        .join(Kullanici, Kullanici.kullanici_id == Bildirim.kullanici_id)
+        .where(Bildirim.cagri_id.in_(cagri_idler), Bildirim.yardim_tarihi.is_not(None), Kullanici.aktif_mi.is_(True))
+        .group_by(Bildirim.cagri_id)
+    ).all())
 
 
 def _islem(fonksiyon):
@@ -211,3 +221,22 @@ def kapat(cagri, kullanici, yeni):
     if kullanici.yonetici_mi and not sahibi:
         log_yaz(kullanici.kullanici_id, "IPTAL_ET", cagri.cagri_id, "Yönetici tarafından iptal edildi")
     return cagri
+
+
+@_islem
+def yardim_bildir(cagri, kullanici, istiyor):
+    """Eşleşen gönüllü "Yardımcı olabilirim" der veya geri çeker. Yeniden dokunmak sayıyı artırmaz.
+
+    Bildirmek için ilan yayında olmalı; geri çekmek her zaman serbesttir.
+    """
+    bildirim = db.session.scalar(select(Bildirim).where(
+        Bildirim.kullanici_id == kullanici.kullanici_id, Bildirim.cagri_id == cagri.cagri_id))
+    if bildirim is None:
+        raise PermissionError("Bu ilanla eşleşmedin.")
+    if not istiyor:
+        bildirim.yardim_tarihi = None
+        return
+    if cagri.gorunen_durum != "aktif":
+        raise IlanHatasi("Bu ilan artık yayında değil; yardım bildirimi yapılamaz.")
+    if bildirim.yardim_tarihi is None:
+        bildirim.yardim_tarihi = utcnow()

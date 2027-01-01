@@ -49,6 +49,7 @@ CREATE TABLE bildirimler (
   gonderim_tarihi  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   okundu           BOOLEAN  NOT NULL DEFAULT 0 CHECK (okundu IN (0,1)),
   kanal            VARCHAR(10) NOT NULL DEFAULT 'APP' CHECK (kanal IN ('APP','EMAIL')),
+  yardim_tarihi    DATETIME,
   UNIQUE (kullanici_id, cagri_id)
 );
 

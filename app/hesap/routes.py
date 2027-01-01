@@ -127,7 +127,8 @@ def veri_indir():
                                         .order_by(BagisKaydi.bagis_tarihi))
         ],
         "bildirimler": [
-            {"ilan_id": b.cagri_id, "gonderim": b.gonderim_tarihi.isoformat(), "okundu": b.okundu}
+            {"ilan_id": b.cagri_id, "gonderim": b.gonderim_tarihi.isoformat(), "okundu": b.okundu,
+             "yardim_bildirimi": b.yardim_tarihi.isoformat() if b.yardim_tarihi else None}
             for b in db.session.scalars(select(Bildirim).where(Bildirim.kullanici_id == k.kullanici_id))
         ],
         "acilan_ilanlar": [

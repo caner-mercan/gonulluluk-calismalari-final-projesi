@@ -85,6 +85,11 @@ Değişen ekranlar (ilan formu, düzenleme, İlanlarım, ilan detayı, onay kuyr
 "Bana uygun" süzgeci ve süreye göre sıralama eklendikten sonra (akşam): SQLite **315 geçti**, PostgreSQL 16 **314 geçti, 1 atlandı**.
 Aktif çağrılar sayfası 5 ayrı seçenekle 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
 
+### 01.01.2027
+
+"Yardımcı olabilirim" bildirimi eklendikten sonra: SQLite **328 geçti**, PostgreSQL 16 **327 geçti, 1 atlandı**. Yeni migration dolu veritabanında iki yönde denendi; kayıt kaybı yok.
+İlan detayı (gönüllü ve ilan sahibi), İlanlarım ve KVKK sayfaları 360, 768 ve 1280 px'te tarandı (axe-core 4.14.1): **0 ihlal**, yatay kaydırma yok.
+
 ## 7. Doğrulanamayanlar
 
 - Docker imajı ve `docker compose up` (bu ortamda Docker servisi yok).

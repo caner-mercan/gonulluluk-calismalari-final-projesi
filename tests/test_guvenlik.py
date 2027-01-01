@@ -335,7 +335,7 @@ def test_csrf_yanlis_belirteci_reddeder_ve_moderasyon_korumali(senaryo):
     istemciler, ids = senaryo
     y = istemciler[Y]
     for url in (f"/yonetici/ilan/{ids['bekleyen']}/onayla", f"/yonetici/ilan/{ids['bekleyen']}/reddet", f"/ilan/{ids['aktif']}/kapat",
-                f"/ilan/{ids['bekleyen']}/duzenle"):
+                f"/ilan/{ids['bekleyen']}/duzenle", f"/ilan/{ids['aktif']}/yardim"):
         assert y.post(url, data={"csrf_token": "sahte", "gerekce": "yeterince uzun"}).status_code == 400, url
     db.session.expire_all()
     assert db.session.get(AcilCagri, ids["bekleyen"]).durum == "incelemede"

@@ -112,7 +112,8 @@ def ilanlarim():
         select(AcilCagri).where(AcilCagri.olusturan_id == g.user.kullanici_id)
         .order_by(AcilCagri.olusturma_tarihi.desc(), AcilCagri.cagri_id.desc())
     ).all()
-    return render_template("ilan/ilanlarim.html", ilanlar=ilanlar)
+    yardim = servis.yardim_sayilari([c.cagri_id for c in ilanlar if c.gorunen_durum == "aktif"])
+    return render_template("ilan/ilanlarim.html", ilanlar=ilanlar, yardim=yardim)
 
 
 @bp.get("/ilan/<int:cagri_id>")
@@ -137,7 +138,30 @@ def detay(cagri_id):
     return render_template(
         "ilan/detay.html", cagri=cagri, iletisim_goster=iletisim_goster, sahibi=sahibi,
         eslesti=bildirim is not None, herkese_acik=herkese_acik,
+        yardim_bildirdi=bildirim is not None and bildirim.yardim_tarihi is not None,
+        # Sayı yalnızca ilan sahibine gösterilir
+        yardim_sayisi=servis.yardim_sayilari([cagri.cagri_id]).get(cagri.cagri_id, 0) if sahibi and herkese_acik else None,
     )
+
+
+@bp.post("/ilan/<int:cagri_id>/yardim")
+@login_required
+def yardim(cagri_id):
+    """Eşleşen gönüllü yardımcı olabileceğini bildirir (islem=bildir) veya geri çeker (islem=geri_cek)."""
+    islem = request.form.get("islem", "")
+    if islem not in ("bildir", "geri_cek"):
+        abort(400)
+    cagri = db.get_or_404(AcilCagri, cagri_id)
+    try:
+        servis.yardim_bildir(cagri, g.user, islem == "bildir")
+    except PermissionError:
+        abort(404)  # eşleşmeyene ilanın varlığı sızdırılmaz
+    except servis.IlanHatasi as e:
+        flash(str(e), "warning")
+    else:
+        flash("Yardımcı olabileceğin ilan sahibine sayı olarak iletildi. Görüşmek için ilandaki iletişim bilgisini kullan."
+              if islem == "bildir" else "Yardım bildirimini geri çektin.", "success")
+    return redirect(url_for("ilan.detay", cagri_id=cagri_id))
 
 
 @bp.post("/ilan/<int:cagri_id>/kapat")

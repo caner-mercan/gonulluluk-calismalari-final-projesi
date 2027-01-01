@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 01.01.2027 · "Yardımcı olabilirim" bildirimi
+
+- Yayındaki ilanla **eşleşen** gönüllü, ilan sayfasında **"Yardımcı olabilirim"** diyebilir ve bunu **"Bildirimimi geri çek"** ile geri alabilir.
+- İlan sahibi, İlanlarım ve ilan detayında **yalnızca kaç kişi olduğunu** görür; ad, telefon ve e-posta paylaşılmaz. Sayı başka üyelere ve yöneticiye gösterilmez.
+- Eşleşmeyen üye, ilan sahibi ve yayında olmayan ilan için bildirim yapılamaz. Hesap silinince bildirim de silinir.
+- KVKK metni ve veri dökümü ("Verilerimi indir") bu yeni kaydı içerir.
+- Yeni sütun `bildirimler.yardim_tarihi` (migration `e74f3b0c9a56`; yalnızca ekler, mevcut kayıtlar değişmez). Testler: SQLite 328 geçti · PostgreSQL 16: 327 geçti, 1 atlandı.
+
 ## 31.12.2026 (akşam) · "Bana uygun" süzgeci ve süreye göre sıralama
 
 - Aktif çağrılarda **"Bana uygun"** düğmesi: tek dokunuşla yalnızca profildeki şehir ve kan grubuyla aynı ilanlar listelenir; yeniden dokununca kapanır. Düğme kan grubunu adres satırına yazmaz. Bu bir tıbbi uygunluk değerlendirmesi değildir.

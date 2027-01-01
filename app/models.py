@@ -148,6 +148,7 @@ class Bildirim(db.Model):
         nullable=False, default=False, server_default=sa.false(),
     )
     kanal = db.Column(db.String(10), nullable=False, default="APP", server_default="APP")
+    yardim_tarihi = db.Column(db.DateTime)  # "Yardımcı olabilirim" dediği an; boş = bildirmedi veya geri çekti
 
     kullanici = db.relationship("Kullanici", back_populates="bildirimler")
     cagri = db.relationship("AcilCagri", back_populates="bildirimler")

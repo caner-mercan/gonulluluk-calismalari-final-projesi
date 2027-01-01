@@ -8,3 +8,7 @@
 </ul></nav>
 {% endif %}
 {% endmacro %}
+{# Yalnızca ilan sahibine: kaç kişi "Yardımcı olabilirim" dedi (kimlik yok) #}
+{% macro yardim_ozeti(sayi) -%}
+{% if sayi %}<strong>{{ sayi }} gönüllü</strong> yardımcı olabileceğini bildirdi. Kim oldukları paylaşılmaz; gönüllüler sana ilandaki iletişim bilgisinden ulaşır.{% else %}Henüz yardımcı olabileceğini bildiren gönüllü yok.{% endif %}
+{%- endmacro %}
