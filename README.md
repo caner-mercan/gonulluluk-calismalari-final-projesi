@@ -47,6 +47,7 @@ flask run                          # http://127.0.0.1:5000
 
 | İşlem | Gönüllü | Hasta yakını | Yönetici |
 |---|---|---|---|
+| İstatistik sayfasını görme (giriş yapmadan da açılır) | ✓ | ✓ | ✓ |
 | Aktif çağrıları ve bildirimleri görme | ✓ | ✓ | ✓ |
 | İlan açma, onay bekleyen kendi ilanını düzenleme, kendi ilanını kapatma | ✓ | ✓ | ✓ |
 | Eşleştiği ilanda "Yardımcı olabilirim" deme ve geri çekme | ✓ | ✓ | ✓ |
@@ -94,6 +95,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 | `test_ilan_suzgec.py` | "Bana uygun" süzgeci, süresi en yakın olanı öne alma, sayfalamayla birlikte çalışma |
 | `test_kuyruk_suzgec.py` | onay kuyruğunda şehir / kan grubu süzgeci, süresi az kalan ilan uyarısı, karardan sonra süzgecin korunması |
 | `test_yardim.py` | "Yardımcı olabilirim" bildirimi: yetki, yalnızca sayı gösterme, geri çekme, migration'da veri kaybı olmaması |
+| `test_istatistik.py` | herkese açık istatistik sayfası: doğru toplamlar, 5'ten az kişilik grupların ve kesin sayıların gizlenmesi |
 | `test_esleme_bildirim.py` | eşleştirme, aktif çağrı listesi, bildirimler, iletişim gizliliği, e-posta |
 | `test_bagis_hesap.py` | bağış kaydı ve sayaç, hesap/veri silme, veri indirme |
 | `test_parola.py` | parola değiştirme, deneme sınırı, `reset-password` komutu |
@@ -121,7 +123,7 @@ GitHub Actions (`.github/workflows/ci.yml`) her push'ta SQLite ve PostgreSQL'i b
 app/            uygulama: auth, profil, ilan, admin, bildirim, bagis, hesap blueprint'leri; models.py; zaman.py; eposta.py
 migrations/     Flask-Migrate / Alembic sürümleri (tablolar, yonetici_log tetikleyicileri, giris_denemeleri)
 db/             referans SQL şeması (testler modellerle ve migration'la karşılaştırır)
-tests/          pytest (339 test)
+tests/          pytest (356 test)
 scripts/        performans.py, erisilebilirlik.py, yedek.py
 docs/           TEST_RAPORU.md, ekran görüntüleri
 docker/         giriş betiği
@@ -132,7 +134,7 @@ docker/         giriş betiği
 Parola PBKDF2-SHA256 özeti olarak saklanır · tüm POST formlarında CSRF · oturum çerezi HttpOnly + SameSite=Lax (+ HTTPS'te Secure, HSTS) ·
 30 dk hareketsizlikte oturum biter · girişte hesap varlığı sızdırılmaz · **başarısız girişlerde sınır: e-posta başına 5, IP başına 30 deneme / 15 dk (HTTP 429)** ·
 açık yönlendirme engelli · rol kontrolü sunucu tarafında · CSP (satır içi betik yok) ve temel güvenlik başlıkları · dış CDN yok ·
-iletişim bilgisi yalnızca ilan sahibine, yöneticiye ve eşleşen gönüllüye (ilan yayındayken) gösterilir · "Yardımcı olabilirim" diyenlerin yalnızca sayısı, yalnızca ilan sahibine gösterilir · hesap silmede kişisel veriler silinir, ilanlar anonimleşir.
+iletişim bilgisi yalnızca ilan sahibine, yöneticiye ve eşleşen gönüllüye (ilan yayındayken) gösterilir · "Yardımcı olabilirim" diyenlerin yalnızca sayısı, yalnızca ilan sahibine gösterilir · istatistiklerde 5'ten küçük gruplar gösterilmez, kırılımlar 5'in katına yuvarlanır · hesap silmede kişisel veriler silinir, ilanlar anonimleşir.
 
 ## 8. Bilinen sınırlar
 

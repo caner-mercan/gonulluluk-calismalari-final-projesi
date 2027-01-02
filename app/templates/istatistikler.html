@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}İstatistikler{% endblock %}
+{% macro kpi(renk, baslik, deger, birim, aciklama) %}
+  <div class="col-12 col-sm-6 col-lg-3"><div class="kd-kpi {{ renk }}">
+    <div class="baslik">{{ baslik }}</div>
+    <div class="deger">{{ deger }} <span class="fs-5">{{ birim }}</span></div>
+    <div class="text-secondary small">{{ aciklama }}</div>
+  </div></div>
+{% endmacro %}
+{% macro hucre(sayi) %}{% if sayi %}<strong>{{ sayi }}+</strong>{% else %}<span class="text-secondary">{{ esik }}'ten az</span>{% endif %}{% endmacro %}
+{% macro tablo(baslik_id, ilk_sutun, satirlar, rozet=false) %}
+<div class="table-responsive">
+<table class="table align-middle mb-0" aria-labelledby="{{ baslik_id }}">
+  <thead><tr><th scope="col">{{ ilk_sutun }}</th><th scope="col" class="text-end">Üye</th><th scope="col" class="text-end">Yayınlanan ilan</th></tr></thead>
+  <tbody>
+    {% for ad, uye, ilan in satirlar %}
+    <tr><th scope="row">{% if rozet %}<span class="kan-rozet">{{ ad }}</span>{% else %}{{ ad }}{% endif %}</th><td class="text-end">{{ hucre(uye) }}</td><td class="text-end">{{ hucre(ilan) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+{% block content %}
+<h1 class="h3 kd-baslik mb-3">İstatistikler</h1>
+<section class="row g-3 mb-4" aria-label="Genel sayılar">
+  {{ kpi("kirmizi", "Aktif çağrı", aktif_ilan, "ilan", "Şu an yayında olan ilanlar") }}
+  {{ kpi("mavi", "Yayınlanan çağrı", yayinlanan, "ilan", "Bugüne kadar onaylanıp yayına giren ilanlar") }}
+  {{ kpi("yesil", "Karşılanan çağrı", karsilanan, "ilan", "İhtiyaç karşılandı olarak kapatılan ilanlar") }}
+  {{ kpi("mavi", "Kayıtlı üye", uye_sayisi, "üye", "Gönüllüler ve hasta yakınları") }}
+</section>
+
+<div class="kd-not mb-4">Bu sayfada yalnızca toplam sayılar vardır; kimlik bilgisi yoktur. Gizlilik için aşağıdaki tablolarda sayılar {{ esik }}'in katına aşağı yuvarlanır: “10+” en az 10 demektir. {{ esik }}'ten az olanlar (0 dahil) “{{ esik }}'ten az” diye yazılır.</div>
+
+<div class="row g-4">
+  <section class="col-12 col-lg-6" aria-labelledby="kan-baslik">
+    <h2 id="kan-baslik" class="h5 kd-baslik">Kan grubuna göre</h2>
+    {{ tablo("kan-baslik", "Kan grubu", kan_gruplari, rozet=true) }}
+  </section>
+  <section class="col-12 col-lg-6" aria-labelledby="sehir-baslik">
+    <h2 id="sehir-baslik" class="h5 kd-baslik">Şehre göre</h2>
+    {% if sehirler %}
+    {{ tablo("sehir-baslik", "Şehir", sehirler) }}
+    <p class="text-secondary small mt-2 mb-0">Üye ve ilan sayısının ikisi de {{ esik }}'ten az olan şehirler listelenmez.</p>
+    {% else %}
+    <div class="kd-bos">Henüz {{ esik }} üyeye veya {{ esik }} ilana ulaşan şehir yok.</div>
+    {% endif %}
+  </section>
+</div>
+<div class="kd-not mt-4">Üyelerin kan grubu kendi beyanlarıdır. Bu sayılar bir bölgede kan bulunup bulunmayacağını göstermez; bağışa uygunluğu sağlık kuruluşu belirler.</div>
+{% endblock %}

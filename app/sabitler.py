@@ -43,4 +43,5 @@ DURUM_ACIKLAMALARI = {
 }
 GECERLILIK_SAATLERI = (6, 12, 24, 48, 72)  # moderasyon kuralı K5: en çok 72 saat
 SURE_UYARI_SAATI = 3  # onay kuyruğunda bundan az süresi kalan ilan için uyarı gösterilir
+ISTATISTIK_ESIGI = 5  # istatistik sayfasında bundan küçük gruplar gösterilmez, diğerleri bunun katına yuvarlanır
 MAX_ACIK_ILAN = 3  # kullanıcı başına aynı anda incelemede + aktif ilan sınırı (kötüye kullanımı azaltır)

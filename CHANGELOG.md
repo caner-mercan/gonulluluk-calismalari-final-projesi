@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 02.01.2027 · Herkese açık istatistik sayfası
+
+- Yeni sayfa: **İstatistikler** (`/istatistikler`). Sayfanın altındaki bağlantıdan, giriş yapmadan da açılır.
+- Aktif, bugüne kadar yayınlanan ve karşılanan çağrı sayısı ile kayıtlı üye sayısı; kan grubuna ve şehre göre üye ve yayınlanan ilan sayıları.
+- **Gizlilik:** yalnızca toplam sayılar vardır. Kan grubu ve şehir tablolarında 5'ten az olanlar "5'ten az" yazılır, diğerleri 5'in katına aşağı yuvarlanır ("10+"). Böylece yeni katılan birinin kan grubu sayıların değişmesinden anlaşılamaz. Kan grubu ve şehir birlikte verilmez.
+- KVKK metnine bu kullanım eklendi. Sayfada betik yoktur.
+- Veritabanı değişikliği yok. Testler: SQLite 356 geçti · PostgreSQL 16: 355 geçti, 1 atlandı.
+
 ## 01.01.2027 (akşam) · Onay kuyruğunda süzgeç ve süre uyarısı
 
 - Yönetici, İlan moderasyonu sayfasında ilanları **şehre ve kan grubuna göre süzebilir**; süzgeç bütün durum sekmelerinde çalışır ve onay / red sonrasında korunur.

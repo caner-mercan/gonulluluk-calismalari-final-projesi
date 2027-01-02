@@ -2,29 +2,29 @@ from flask import Blueprint, render_template
 from sqlalchemy import func, select
 
 from .extensions import db
-from .ilan.servis import aktif_ilanlar
-from .models import AcilCagri, Kullanici
+from .istatistik import genel_sayilar, kan_grubu_kirilimi, sehir_kirilimi, uye_kosulu
+from .models import Kullanici
+from .sabitler import ISTATISTIK_ESIGI
 
 bp = Blueprint("main", __name__)
 
 
 @bp.get("/")
 def index():
-    # Yayındaki ilan = aktif VE süresi dolmamış (süre sonu işi gecikse bile sayı doğru kalır)
-    aktif_ilan = db.session.scalar(select(func.count()).select_from(aktif_ilanlar().subquery()))
-    karsilanan = db.session.scalar(
-        select(func.count()).select_from(AcilCagri).where(AcilCagri.durum == "karsilandi")
+    sayilar = genel_sayilar()
+    izinli = db.session.scalar(
+        select(func.count()).select_from(Kullanici).where(*uye_kosulu(), Kullanici.bildirim_izni.is_(True))
     )
-    uyeler = select(func.count()).select_from(Kullanici).where(
-        Kullanici.aktif_mi.is_(True), Kullanici.rol != "yonetici"
-    )
-    uye_sayisi = db.session.scalar(uyeler)
-    izinli = db.session.scalar(uyeler.where(Kullanici.bildirim_izni.is_(True)))
-    izin_orani = round(100 * izinli / uye_sayisi) if uye_sayisi else None
+    izin_orani = round(100 * izinli / sayilar["uye_sayisi"]) if sayilar["uye_sayisi"] else None
+    return render_template("index.html", izin_orani=izin_orani, **sayilar)
+
+
+@bp.get("/istatistikler")
+def istatistikler():
+    """Herkese açık; yalnızca toplam sayılar (kurallar: istatistik.py)."""
     return render_template(
-        "index.html",
-        aktif_ilan=aktif_ilan, karsilanan=karsilanan,
-        uye_sayisi=uye_sayisi, izin_orani=izin_orani,
+        "istatistikler.html", kan_gruplari=kan_grubu_kirilimi(), sehirler=sehir_kirilimi(),
+        esik=ISTATISTIK_ESIGI, **genel_sayilar(),
     )
 
 

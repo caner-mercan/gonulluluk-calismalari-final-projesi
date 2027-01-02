@@ -11,7 +11,7 @@ AXE = Path(sys.argv[2] if len(sys.argv) > 2 else "axe.min.js").read_text()
 EKRAN = Path(__file__).resolve().parent.parent / "docs" / "ekran"
 PAROLA = "Deneme1234"
 SAYFALAR = [
-    (None, "/"), (None, "/giris"), (None, "/kayit"), (None, "/kvkk"), (None, "/parolami-unuttum"),
+    (None, "/"), (None, "/giris"), (None, "/kayit"), (None, "/kvkk"), (None, "/istatistikler"), (None, "/parolami-unuttum"),
     ("yuk1@kandostum.test", "/ilanlar"), ("yuk1@kandostum.test", "/bildirimler"), ("yuk1@kandostum.test", "/bagis"),
     ("yuk1@kandostum.test", "/panel"), ("yuk1@kandostum.test", "/profil"), ("yuk1@kandostum.test", "/hesap/sil"), ("yuk1@kandostum.test", "/hesap/parola"),
     ("yuk0@kandostum.test", "/ilan/yeni"), ("yuk0@kandostum.test", "/ilanlarim"),
